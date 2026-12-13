@@ -45,7 +45,7 @@ info(`${last()} beim Start`);
 const dateien = (d, re) => (existsSync(join(WURZEL, d)) ? readdirSync(join(WURZEL, d)).filter((f) => re.test(f)).map((f) => join(d, f)) : []);
 
 // 1. Syntax
-const skripte = ['server.mjs', ...dateien('werkzeuge', /\.mjs$/), ...dateien('werkzeuge/tokenwear', /\.mjs$/), ...dateien('werkzeuge/export', /\.mjs$/), ...dateien('app', /\.mjs$/), ...dateien('public', /\.js$/), ...dateien('public/bereiche', /\.js$/), ...dateien('public/tokenwear', /\.js$/), ...dateien('public/ke', /\.js$/), ...dateien('tests', /\.mjs$/)];
+const skripte = ['server.mjs', ...dateien('werkzeuge', /\.mjs$/), ...dateien('werkzeuge/tokenwear', /\.mjs$/), ...dateien('werkzeuge/export', /\.mjs$/), ...dateien('app', /\.mjs$/), ...dateien('windows', /\.mjs$/), ...dateien('public', /\.js$/), ...dateien('public/bereiche', /\.js$/), ...dateien('public/tokenwear', /\.js$/), ...dateien('public/ke', /\.js$/), ...dateien('tests', /\.mjs$/)];
 const kaputt = skripte.filter((f) => spawnSync(process.execPath, ['--check', join(WURZEL, f)], { encoding: 'utf8' }).status !== 0);
 kaputt.length ? schlecht(`Syntax: ${kaputt.join(', ')}`) : ok(`Syntax: ${skripte.length} Skripte`);
 

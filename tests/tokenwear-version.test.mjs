@@ -22,8 +22,8 @@ const ZIP = `${paketNamen(engine).ordner}-99.0.0-mac.zip`;
 test('Versionen vergleichen und Fassung erkennen', t => {
   probe(t);
   assert.equal(vergleichen('0.10.0', '0.9.9'), 1); assert.equal(vergleichen('1.0.0', '1.0.0'), 0); assert.equal(vergleichen('0.2.0', '0.10.0'), -1);
-  assert.deepEqual(fassung('/Probe/Probe.app/Contents/Resources/engine'), { art: 'nutzer', app: '/Probe/Probe.app' });
-  assert.equal(fassung('/Probe/Probe').art, 'dev');
+  assert.deepEqual(fassung('/Probe/Probe.app/Contents/Resources/engine', { system: 'darwin' }), { art: 'nutzer', app: '/Probe/Probe.app', plattform: 'mac' });
+  assert.equal(fassung('/Probe/Probe', { system: 'darwin' }).art, 'dev');
   const vorher = process.env.TOKENWEAR_FASSUNG;
   try {
     process.env.TOKENWEAR_FASSUNG = 'dev';

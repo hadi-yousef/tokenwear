@@ -2,6 +2,13 @@
 
 All notable changes to Tokenwear. Versions follow `engine.json` → `version`.
 
+## 0.7.0 – Windows
+
+- Windows version for Windows 10 (version 1809) or newer, 64-bit: an installer for your user only, without administrator rights. The window uses Microsoft Edge WebView2, and the release brings its own Node.js.
+- Updates on Windows come from GitHub Releases with their own manifest `tokenwear-windows.json`, signed with the same release key. The signed text names the platform, so a Mac manifest is never taken for a Windows one. The Mac manifest `tokenwear.json` keeps its format.
+- On Windows an update keeps the previous version and restores it if a step fails.
+- README: install and data locations for Windows, authors.
+
 ## 0.6.0 – first public version
 
 - Style worlds: the start page shows the twelve styles and the blank figure, each rendered live from its tokens.

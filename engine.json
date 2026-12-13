@@ -1,6 +1,6 @@
 {
   "name": "Tokenwear",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "lizenz": "Apache-2.0",
   "kurz": "Design-Richtungen als Skins der Tokenwear-Figur: Stilwelten ansehen, Stile mit Accessoires mischen, Bauplan mit DESIGN.md, Quellen und Code.",
   "port": 4400,
@@ -273,6 +273,10 @@
         "grund": "Entwickler bauen das Mac-Paket; version.mjs bereitstellen ruft es selbst auf."
       },
       {
+        "befehl": "werkzeuge/windows-paket.mjs",
+        "grund": "Entwickler bauen den Bau-Satz für Windows; Installer und ZIP entstehen danach am Windows-Rechner mit windows/bauen.ps1."
+      },
+      {
         "befehl": "app/dev.mjs",
         "grund": "Entwickler bauen die Dev-App mit eigenen Probedaten."
       },
@@ -312,8 +316,9 @@
     "schluessel": "MCowBQYDK2VwAyEA0LCgCLv+beTaJXLZu1/fJn4NYncH24xIACqhYczeAFI=",
     "fingerabdruck": "73bd9310cdcea1e5",
     "manifest": "tokenwear.json",
+    "manifestWindows": "tokenwear-windows.json",
     "github": "hadi-yousef/tokenwear",
     "quelle": "https://github.com/hadi-yousef/tokenwear/releases/latest/download/",
-    "_hinweis": "schluessel = öffentlicher Release-Schlüssel (Ed25519, SPKI-DER, Base64), fingerabdruck nur zum Nachlesen (die App rechnet ihn selbst aus dem Schlüssel). quelle ist die Vorgabe der installierten App, wenn die Einstellungen keine nennen; github ist das Repo für werkzeuge/version.mjs bereitstellen --github."
+    "_hinweis": "schluessel = öffentlicher Release-Schlüssel (Ed25519, SPKI-DER, Base64), fingerabdruck nur zum Nachlesen (die App rechnet ihn selbst aus dem Schlüssel). quelle ist die Vorgabe der installierten App, wenn die Einstellungen keine nennen; manifestWindows ist das eigene Manifest der Windows-Fassung (Signatur mit plattform windows-x64), manifest das der Mac-Fassung; github ist das Repo für werkzeuge/version.mjs bereitstellen --github."
   }
 }

@@ -1,6 +1,8 @@
 // Release-Signatur für Updates ohne Apple: Ed25519 mit Nodes crypto, ohne fremde Pakete.
 // Unterschrieben wird ein fester Text aus fünf Zeilen in dieser Reihenfolge, UTF-8, jede Zeile endet mit \n:
 //   kennung, version, datei, sha256, groesse
+// Ein Manifest für Windows (tokenwear-windows.json) trägt dazu `plattform` ("windows-x64") als sechste Zeile. So gilt seine Signatur nie als Mac-Manifest
+// (die Mac-Fassungen ab 0.6.0 unterschreiben nur die fünf Zeilen) und ein Mac-Manifest nie als Windows-Manifest.
 // Im Manifest stehen dazu `signatur` (Base64, 64 Bytes) und `schluessel` (Fingerabdruck: die ersten 16 Hex-Zeichen von SHA-256 des öffentlichen
 // Schlüssels als SPKI-DER). Den öffentlichen Schlüssel kennt die App aus engine.json → aktualisierung.schluessel (SPKI-DER, Base64).
 // Der private Schlüssel liegt nur in einer Datei mit Rechten 600 (TOKENWEAR_RELEASE_SCHLUESSEL oder ~/.config/tokenwear/release-schluessel.pem).
@@ -12,6 +14,7 @@ import { pfad } from './einstellungen.mjs';
 import { TokenwearFehler } from './speicher.mjs';
 
 export const FELDER = ['kennung', 'version', 'datei', 'sha256', 'groesse'];
+export const PLATTFORM_WINDOWS = 'windows-x64';
 export const SCHLUESSEL_VORGABE = '~/.config/tokenwear/release-schluessel.pem';
 export const schluesselOrt = () => pfad(process.env.TOKENWEAR_RELEASE_SCHLUESSEL || SCHLUESSEL_VORGABE);
 
@@ -26,7 +29,10 @@ export function signierText(m) {
   if (typeof m.datei !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._ -]*\.zip$/.test(m.datei)) throw fehler('Manifest: datei fehlt oder hat eine falsche Form');
   if (typeof m.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(m.sha256)) throw fehler('Manifest: sha256 fehlt oder hat eine falsche Form');
   if (!Number.isSafeInteger(m.groesse) || m.groesse <= 0) throw fehler('Manifest: groesse fehlt oder ist keine positive ganze Zahl');
-  return FELDER.map((k) => `${m[k]}\n`).join('');
+  const text = FELDER.map((k) => `${m[k]}\n`).join('');
+  if (!Object.hasOwn(m, 'plattform')) return text;
+  if (typeof m.plattform !== 'string' || !/^[a-z0-9-]+$/.test(m.plattform)) throw fehler('Manifest: plattform hat eine falsche Form');
+  return `${text}${m.plattform}\n`;
 }
 
 // Öffentlichen Schlüssel aus engine.json lesen: Base64 von SPKI-DER, nur Ed25519, genau in dieser Form
@@ -42,7 +48,8 @@ export function oeffentlichLesen(b64) {
 }
 
 // Manifest gegen den eingebauten Schlüssel prüfen. Wirft mit einer klaren Meldung, sobald etwas nicht stimmt.
-export function signaturPruefen(m, schluesselB64, kennung) {
+// plattform: null für den Mac (das Manifest darf keine plattform tragen), PLATTFORM_WINDOWS für Windows (genau diese muss drinstehen).
+export function signaturPruefen(m, schluesselB64, kennung, plattform = null) {
   const { key, fingerabdruck: soll } = oeffentlichLesen(schluesselB64);
   if (m?.signatur === undefined || m.signatur === null || m.signatur === '')
     throw fehler('Das Manifest ist nicht signiert (signatur fehlt). Diese Fassung nimmt nur Updates mit gültiger Release-Signatur an. Nichts geändert.');
@@ -51,6 +58,8 @@ export function signaturPruefen(m, schluesselB64, kennung) {
   if (m.schluessel !== soll)
     throw fehler(`Das Update ist mit einem anderen Schlüssel signiert (Fingerabdruck ${m.schluessel}, erwartet ${soll}). Nichts geändert.`);
   if (m.kennung !== kennung) throw fehler(`Das Manifest gehört zu einer anderen App (${String(m.kennung)} statt ${kennung}). Nichts geändert.`);
+  if ((Object.hasOwn(m, 'plattform') ? m.plattform : null) !== plattform)
+    throw fehler(`Das Manifest gehört zu einer anderen Plattform (${Object.hasOwn(m, 'plattform') ? String(m.plattform) : 'Mac'} statt ${plattform ?? 'Mac'}). Nichts geändert.`);
   const text = signierText(m);
   const sig = typeof m.signatur === 'string' && /^[A-Za-z0-9+/]+={0,2}$/.test(m.signatur) ? Buffer.from(m.signatur, 'base64') : null;
   let gut = false;

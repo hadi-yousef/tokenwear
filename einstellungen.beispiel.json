@@ -1,6 +1,6 @@
 {
-  "_hinweis": "Mit node werkzeuge/tokenwear.mjs einrichten anlegen. Wirksam sind daten, export, render, uebernahme und aktualisierung; die Beispiele dienen zum Abschreiben. export: Ordner für „DESIGN.md exportieren“. uebernahme: früherer Datenordner, aus dem der erste Start einmal die Garnituren kopiert. aktualisierung.autor: Name und Adresse für Commits beim Veröffentlichen (Form „Name <adresse>“).",
-  "daten": "~/Library/Application Support/Tokenwear",
+  "_hinweis": "Mit node werkzeuge/tokenwear.mjs einrichten anlegen. daten: null nimmt den Ort des Systems (Mac ~/Library/Application Support/Tokenwear, Windows %APPDATA%\\Tokenwear). Wirksam sind daten, export, render, uebernahme und aktualisierung; die Beispiele dienen zum Abschreiben. export: Ordner für „DESIGN.md exportieren“. uebernahme: früherer Datenordner, aus dem der erste Start einmal die Garnituren kopiert. aktualisierung.autor: Name und Adresse für Commits beim Veröffentlichen (Form „Name <adresse>“), aktualisierung.mitautoren: Liste solcher Einträge, im Commit als Co-authored-by.",
+  "daten": null,
   "export": "~/Downloads",
   "render": null,
   "uebernahme": null,
@@ -9,7 +9,8 @@
     "node": null,
     "shasums": null,
     "github": null,
-    "autor": null
+    "autor": null,
+    "mitautoren": []
   },
   "render_beispiele": [
     {

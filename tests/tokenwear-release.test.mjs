@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash, generateKeyPairSync } from 'node:crypto';
 import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { projektKopie } from './projekt-kopie.mjs';
 
 const wurzel = join(import.meta.dirname, '..'), mac = process.platform === 'darwin';
@@ -41,14 +41,34 @@ test('bereitstellen --github --quelle: Paket, Commit und Notizen aus dem öffent
   const lauf = (...a) => spawnSync(process.execPath, [join(wurzel, 'werkzeuge', 'version.mjs'), 'bereitstellen', '--github', '--node', tar, '--shasums', sums, '--probe', ...a], { cwd: wurzel, encoding: 'utf8', env });
   // ohne --quelle: Abbruch (der Schlüssel passt dort nicht zum privaten Repo oder --quelle fehlt)
   const ohne = lauf(); assert.equal(ohne.status, 2, ohne.stderr); assert.match(ohne.stderr, /--quelle|passt nicht/);
+  // ohne Angabe zu Windows: Abbruch (Windows nur bewusst weglassen)
+  const ohneWin = lauf('--quelle', aus); assert.equal(ohneWin.status, 2, ohneWin.stderr); assert.match(ohneWin.stderr, /Windows fehlt/);
   // mit dem Baum: gebaut und geprüft, Commit und Notizen von dort
-  const r = lauf('--quelle', aus);
+  const r = lauf('--quelle', aus, '--ohne-windows');
   assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`.slice(-3000));
   assert.match(r.stdout, new RegExp(`Release wäre v0\\.6\\.0 .*Ziel-Commit ${head.slice(0, 12)}`));
   const m = JSON.parse(readFileSync(join(aus, 'ausgabe', 'pakete', 'mac', 'tokenwear.json'), 'utf8'));
   assert.deepEqual([m.version, m.commit, m.notizen, m.signiert], ['0.6.0', head, ['Erster Punkt', 'Zweiter Punkt'], 'adhoc']);
   assert.ok(m.signatur, 'Manifest mit Release-Signatur');
+  assert.ok(!Object.hasOwn(m, 'plattform'), 'Mac-Manifest ohne plattform (Format wie 0.6.0)');
+  // mit Windows: Ergebnis von bauen.ps1 nachgebaut (paket.json, ZIP mit Programmordner, Installer), Commit aus dem Baum
+  const win = join(T, 'windows'), prog = join(T, 'win-bau', 'Tokenwear'); mkdirSync(join(prog, 'node'), { recursive: true }); mkdirSync(join(prog, 'app', 'windows'), { recursive: true });
+  for (const [d, t] of [['Tokenwear.exe', 'MZ'], ['node/node.exe', 'MZ'], ['app/server.mjs', '//'], ['app/windows/start.mjs', '//'], ['app/engine.json', JSON.stringify(e)]]) writeFileSync(join(prog, d), t);
+  mkdirSync(win); const zip = join(win, 'Tokenwear-0.6.0-windows-x64.zip'), setup = join(win, 'Tokenwear-Setup-0.6.0.exe');
+  assert.equal(spawnSync('ditto', ['-c', '-k', '--keepParent', prog, zip]).status, 0); writeFileSync(setup, 'MZ-Setup');
+  const h = (d) => createHash('sha256').update(readFileSync(d)).digest('hex'), groesse = (d) => readFileSync(d).length;
+  const paketJson = (mehr = {}) => writeFileSync(join(win, 'paket.json'), JSON.stringify({ name: 'Tokenwear', kennung: e.paket.kennung, ordner: 'Tokenwear', version: '0.6.0', setup: basename(setup), bytes: groesse(setup), sha256: h(setup),
+    zip: basename(zip), zip_bytes: groesse(zip), zip_sha256: h(zip), stand: head, ...mehr }));
+  paketJson({ stand: 'f'.repeat(40) });
+  const fremd = lauf('--quelle', aus, '--windows', win); assert.equal(fremd.status, 2, fremd.stderr); assert.match(fremd.stderr, /Commit fffffffffff/);
+  paketJson();
+  const rw = lauf('--quelle', aus, '--windows', win);
+  assert.equal(rw.status, 0, `${rw.stdout}\n${rw.stderr}`.slice(-3000));
+  assert.match(rw.stdout, /tokenwear-windows\.json[\s\S]*Tokenwear-0\.6\.0-windows-x64\.zip[\s\S]*Tokenwear-Setup-0\.6\.0\.exe/);
+  const wm = JSON.parse(readFileSync(join(aus, 'ausgabe', 'pakete', 'windows', 'tokenwear-windows.json'), 'utf8'));
+  assert.deepEqual([wm.plattform, wm.datei, wm.sha256, wm.commit, wm.installer.datei], ['windows-x64', basename(zip), h(zip), head, basename(setup)]);
+  assert.deepEqual(JSON.parse(readFileSync(join(aus, 'ausgabe', 'pakete', 'mac', 'tokenwear.json'), 'utf8')).plattform, undefined, 'Mac-Manifest bleibt ohne plattform');
   // offener Stand im Baum: Abbruch
   writeFileSync(join(aus, 'README.md'), 'geändert\n');
-  const offen = lauf('--quelle', aus); assert.equal(offen.status, 2, offen.stderr); assert.match(offen.stderr, /nicht committet/);
+  const offen = lauf('--quelle', aus, '--ohne-windows'); assert.equal(offen.status, 2, offen.stderr); assert.match(offen.stderr, /nicht committet/);
 });
