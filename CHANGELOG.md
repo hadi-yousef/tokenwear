@@ -2,6 +2,11 @@
 
 All notable changes to Tokenwear. Versions follow `engine.json` → `version`.
 
+## 0.8.0 – More styles
+
+- Eight new styles across all eight design layers, with checked sources, stage decorations and figure images in three poses: Art Deco, Terminal, Pixel / 8-Bit, Retro-Desktop, Cyberpunk, Editorial, Skizze (hand-drawn) and Japandi. Tokenwear now has 20 styles plus the blank figure.
+- README: new screenshots.
+
 ## 0.7.0 – Windows
 
 - Windows version for Windows 10 (version 1809) or newer, 64-bit: an installer for your user only, without administrator rights. The window uses Microsoft Edge WebView2, and the release brings its own Node.js.

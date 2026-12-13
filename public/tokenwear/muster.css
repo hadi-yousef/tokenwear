@@ -51,9 +51,37 @@
 .m-liquid::before { left: -20%; top: -30%; width: 80%; height: 70%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.95), transparent); }
 .m-liquid::after { right: -10%; bottom: -20%; width: 70%; height: 55%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,170,210,.35), transparent); }
 
+.m-artdeco { background: repeating-conic-gradient(from -90deg at 50% 100%, rgba(212,175,55,.18) 0 10deg, transparent 10deg 20deg), #0f1115; border: 1.5px solid #d4af37; border-radius: 0 !important; box-shadow: inset 0 0 0 4px #0f1115, inset 0 0 0 5px rgba(212,175,55,.55); }
+
+.m-terminal { background: repeating-linear-gradient(0deg, rgba(51,255,102,.09) 0 1px, transparent 1px 3px), #0a0f0a; border: 1.5px solid #33ff66; border-radius: 0 !important; }
+.m-terminal::before { left: 8px; top: 8px; width: 14px; height: 4px; background: #33ff66; }
+
+.m-pixel { background: #f4f4f8; border: 3px solid #181825; border-radius: 0 !important; box-shadow: 4px 4px 0 #181825; }
+.m-pixel::before { inset: 0 0 auto 0; height: 18%; background: repeating-linear-gradient(90deg, #d0004d 0 12px, #0058f8 12px 24px, #f8b800 24px 36px); border-bottom: 3px solid #181825; }
+
+.m-retro { background: #c0c0c0; border-radius: 0 !important; box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080, inset -1px -1px 0 #0a0a0a; }
+.m-retro::before { left: 3px; right: 3px; top: 3px; height: 18%; background: linear-gradient(90deg, #000080, #1084d0); }
+
+.m-cyberpunk { background: radial-gradient(circle at 80% 25%, rgba(255,42,133,.45), transparent 52%), radial-gradient(circle at 20% 80%, rgba(0,240,255,.35), transparent 52%), #0b0a14; border: 1.5px solid #00f0ff; border-radius: 2px !important; box-shadow: 3px 3px 0 #ff2a85; }
+
+.m-editorial { background: #f8f5ee; border: 1px solid #181615; border-radius: 0 !important; }
+.m-editorial::before { left: 8px; right: 8px; top: 8px; height: 4px; border-top: 2px solid #181615; border-bottom: 1px solid #181615; }
+.m-editorial::after { left: 8px; bottom: 8px; width: 22%; height: 4px; background: #9e2a2b; }
+
+.m-skizze { background: repeating-linear-gradient(-45deg, rgba(43,42,39,.07) 0 1px, transparent 1px 6px), #fdfaf2; border: 2px solid #2b2a27; border-radius: 10px 4px 12px 6px / 6px 12px 4px 10px !important; box-shadow: 3px 3px 0 rgba(43,42,39,.28); }
+.m-skizze::before { right: 8px; top: 10px; width: 28%; height: 14%; background: #ffe66d; transform: rotate(-4deg); }
+
+.m-japandi { background: #f4efe6; border: 1px solid rgba(47,42,37,.16); border-radius: 14px !important; }
+.m-japandi::before { right: 10px; top: 10px; width: 34%; aspect-ratio: 1; border-radius: 50%; background: #d8cbb8; opacity: .75; }
+.m-japandi::after { left: 10px; bottom: 10px; width: 16%; height: 34%; border-radius: 99px; background: #55664f; opacity: .35; }
+
 @media (prefers-color-scheme: dark) {
   .m-rohling { background-color: #3b3a37; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.2px); }
   .m-bento { background-color: #2f2c28; }
+  .m-editorial { background-color: #e9e3d5; }
+  .m-skizze { background-color: #ece6d8; }
+  .m-japandi { background-color: #302b26; border-color: rgba(255,255,255,.12); }
+  .m-japandi::before { background: #6b5a49; }
   .m-neumorphism { background: #2b2e33; box-shadow: 6px 6px 12px #1c1e22, -6px -6px 12px #3a3e45; }
   .m-neumorphism::before { box-shadow: inset 4px 4px 8px #1c1e22, inset -4px -4px 8px #3a3e45; }
   .m-glassmorphism { background:
