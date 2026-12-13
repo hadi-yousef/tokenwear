@@ -75,6 +75,35 @@
 .m-japandi::before { right: 10px; top: 10px; width: 34%; aspect-ratio: 1; border-radius: 50%; background: #d8cbb8; opacity: .75; }
 .m-japandi::after { left: 10px; bottom: 10px; width: 16%; height: 34%; border-radius: 99px; background: #55664f; opacity: .35; }
 
+.m-artnouveau { background: #f6f1e3; border: 1.5px solid #4d7058; border-radius: 16px 4px 16px 4px !important; box-shadow: inset 0 0 0 3px #f6f1e3, inset 0 0 0 4.5px rgba(184,139,42,.65); }
+.m-artnouveau::before { right: 8px; top: 8px; width: 42%; height: 42%; border-radius: 0 100% 0 100%; border: 2px solid #b88b2a; background: rgba(77,112,88,.14); }
+.m-artnouveau::after { left: 9px; bottom: 9px; width: 22%; height: 22%; border-radius: 50%; background: #5e2b4b; opacity: .45; }
+
+.m-constructivism { background: linear-gradient(135deg, #c41e14 0 28%, transparent 28%), #f1ead8; border: 2.5px solid #141210; border-radius: 0 !important; box-shadow: 4px 4px 0 #141210; }
+.m-constructivism::before { left: -12%; right: -12%; bottom: 18%; height: 14%; background: #141210; transform: rotate(-14deg); }
+
+.m-popart { background: radial-gradient(rgba(0,87,194,.26) 2px, transparent 2.2px) 0 0 / 10px 10px, #ffd800; border: 3px solid #0e0e10; border-radius: 2px !important; box-shadow: 4px 4px 0 #0e0e10; }
+.m-popart::before { right: 6px; bottom: 6px; width: 34%; height: 34%; border-radius: 50%; background: #d61f26; border: 2.5px solid #0e0e10; }
+
+.m-midcentury { background: #f5efe2; border: 2px solid #6b442a; border-radius: 14px !important; }
+.m-midcentury::before { right: 8px; top: 10px; width: 38%; height: 38%; border-radius: 50%; background: #0f6466; opacity: .82; }
+.m-midcentury::after { left: 10px; bottom: 10px; width: 46%; height: 16%; border-radius: 99px; background: #d99b18; transform: rotate(-16deg); }
+
+.m-blueprint { background: linear-gradient(90deg, rgba(244,249,255,.16) 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(0deg, rgba(244,249,255,.16) 1px, transparent 1px) 0 0 / 14px 14px, #0f3b6e; border: 1.5px solid #99d4ff; border-radius: 0 !important; }
+.m-blueprint::before { inset: 6px; border: 1px dashed rgba(124,212,255,.65); }
+
+.m-risograph { background: radial-gradient(rgba(23,52,122,.16) 1.2px, transparent 1.4px) 0 0 / 6px 6px, #f7f3e8; border: 1.5px solid #17347a; border-radius: 4px !important; box-shadow: 3px 3px 0 rgba(224,36,115,.55); }
+.m-risograph::before { right: 10px; top: 10px; width: 34%; aspect-ratio: 1; border-radius: 50%; background: rgba(224,36,115,.65); }
+.m-risograph::after { right: 16px; top: 15px; width: 34%; aspect-ratio: 1; border-radius: 50%; background: rgba(245,196,0,.65); mix-blend-mode: multiply; }
+
+.m-steampunk { background: linear-gradient(180deg, rgba(223,169,73,.16), rgba(0,0,0,.28)), #2d1f16; border: 2px solid #b88435; border-radius: 6px !important; box-shadow: inset 0 1px 0 rgba(250,227,170,.35), 0 3px 8px rgba(0,0,0,.45); }
+.m-steampunk::before { inset: 5px; border: 1.5px dotted #dfa949; border-radius: 3px; }
+.m-steampunk::after { right: 10px; bottom: 10px; width: 28%; aspect-ratio: 1; border-radius: 50%; border: 3px dashed #dfa949; opacity: .75; }
+
+.m-grunge { background: repeating-linear-gradient(-45deg, rgba(26,23,21,.08) 0 1px, transparent 1px 5px), #ded8c9; border: 2px solid #1a1715; border-radius: 2px !important; box-shadow: 3px 4px 0 rgba(26,23,21,.4); }
+.m-grunge::before { right: -6px; top: 12px; width: 44%; height: 15%; background: rgba(199,156,36,.85); transform: rotate(12deg); }
+.m-grunge::after { left: 8px; bottom: 8px; width: 32%; height: 6px; background: #9a2e19; }
+
 @media (prefers-color-scheme: dark) {
   .m-rohling { background-color: #3b3a37; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.2px); }
   .m-bento { background-color: #2f2c28; }
@@ -82,6 +111,10 @@
   .m-skizze { background-color: #ece6d8; }
   .m-japandi { background-color: #302b26; border-color: rgba(255,255,255,.12); }
   .m-japandi::before { background: #6b5a49; }
+  .m-artnouveau { background-color: #ece4d0; }
+  .m-midcentury { background-color: #ebe2ce; }
+  .m-risograph { background-color: #ede6d6; }
+  .m-grunge { background-color: #cec6b5; }
   .m-neumorphism { background: #2b2e33; box-shadow: 6px 6px 12px #1c1e22, -6px -6px 12px #3a3e45; }
   .m-neumorphism::before { box-shadow: inset 4px 4px 8px #1c1e22, inset -4px -4px 8px #3a3e45; }
   .m-glassmorphism { background:

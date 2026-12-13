@@ -5,7 +5,7 @@
   <img alt="Tokenwear start page: the blank base figure and the styles as cards, each card drawn from the tokens of its style" src="docs/bilder/stilwelten-hell.webp">
 </picture>
 
-Tokenwear shows design directions as outfits of one figure. Each style is a skin: Neo-Brutalism, Memphis, Aqua / Y2K, Swiss / Bauhaus, Flat Design, Material, Bento, Skeuomorphism, Neumorphism, Claymorphism, Glassmorphism, Liquid Glass, Art Deco, Terminal, Pixel / 8-Bit, Retro-Desktop, Cyberpunk, Editorial, Skizze (hand-drawn) and Japandi, plus the blank base figure. Eight accessories stand for the layers of a design system: paint (colour), print (type), glasses (shape), jacket (surface), shoes (depth), tool (components), backpack (grid) and trail (motion). An accessory from another style replaces exactly the tokens of its layer, so you can mix styles one layer at a time.
+Tokenwear shows design directions as outfits of one figure. Each style is a skin: Neo-Brutalism, Memphis, Aqua / Y2K, Art Deco, Cyberpunk, Pixel / 8-Bit, Art Nouveau, Constructivism, Pop Art, Swiss / Bauhaus, Flat Design, Material, Bento, Editorial, Terminal, Japandi, Mid-Century Modern, Blueprint, Risograph, Skeuomorphism, Neumorphism, Claymorphism, Retro-Desktop, Skizze (hand-drawn), Steampunk, Grunge, Glassmorphism and Liquid Glass, plus the blank base figure. Eight accessories stand for the layers of a design system: paint (colour), print (type), glasses (shape), jacket (surface), shoes (depth), tool (components), backpack (grid) and trail (motion). An accessory from another style replaces exactly the tokens of its layer, so you can mix styles one layer at a time.
 
 For every style and every mix Tokenwear gives you a blueprint: `DESIGN.md`, `tokens.css`, checked sources and a live preview of a website, a desktop program and a phone app in that style. Saved mixes are called outfits.
 
@@ -37,6 +37,8 @@ Tokenwear is an app for Mac and Windows. It runs locally, needs no account and s
 The screenshots follow your light or dark mode.
 
 ## Install on Mac
+
+A Mac with Apple silicon (M1 or newer) and macOS 14 Sonoma or newer. Macs with an Intel processor are not supported.
 
 1. Download `Tokenwear-<version>-mac.zip` from the [latest release](https://github.com/hadi-yousef/tokenwear/releases/latest) and unpack it.
 2. Move `Tokenwear.app` to your Applications folder.

@@ -2,6 +2,12 @@
 
 All notable changes to Tokenwear. Versions follow `engine.json` → `version`.
 
+## 0.9.0 – Eight more styles
+
+- Eight more styles across all eight design layers, with verified sources, stage decorations and figure images in three poses: Art Nouveau, Constructivism, Pop Art, Mid-Century Modern, Blueprint, Risograph, Steampunk and Grunge. Tokenwear now has 28 styles plus the blank figure.
+- The filter "New" shows only these eight.
+- README: new screenshots, and the Mac requirements (Apple silicon, macOS 14 or newer).
+
 ## 0.8.0 – More styles
 
 - Eight new styles across all eight design layers, with checked sources, stage decorations and figure images in three poses: Art Deco, Terminal, Pixel / 8-Bit, Retro-Desktop, Cyberpunk, Editorial, Skizze (hand-drawn) and Japandi. Tokenwear now has 20 styles plus the blank figure.
