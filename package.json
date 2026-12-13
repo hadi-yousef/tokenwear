@@ -1,0 +1,16 @@
+{
+  "name": "tokenwear",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Design directions as outfits of a figure: browse style worlds, mix styles, export DESIGN.md and tokens",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node werkzeuge/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "app": "sh app/bauen.sh"
+  }
+}

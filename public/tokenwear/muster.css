@@ -1,0 +1,67 @@
+/* Musterkacheln: Jede Kachel trägt den Stil, den der Skin zeigt.
+   Die Fläche ist eine Probe des Stils selbst: Brutalism mit harter Kante, Neumorphism weich gehoben,
+   Glassmorphism als Milchglas über Farbflecken, Skeuomorphism als Leder mit Naht. */
+.muster { position: relative; overflow: hidden; isolation: isolate; }
+.muster > img, .muster > svg { z-index: 2; }
+.muster::before, .muster::after { content: ""; position: absolute; pointer-events: none; z-index: 1; }
+
+.m-rohling { background: #e2e0da; background-image: radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.2px); background-size: 9px 9px; }
+
+.m-brutalism { background: #ffe500; border: 2.5px solid #111; border-radius: 3px !important; box-shadow: 5px 5px 0 #111; overflow: hidden; }
+.m-brutalism::before { inset: auto 0 0 0; height: 26%; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 14px); opacity: .12; }
+
+.m-memphis { background-color: #ff5fa2; background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M6 20c6-8 12 8 18 0s12 8 18 0' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='70' cy='16' r='4' fill='%23ffd23f'/%3E%3Ccircle cx='20' cy='66' r='3' fill='%23111'/%3E%3Cpath d='M58 58l10 18H48z' fill='%2300b3a4'/%3E%3Cpath d='M76 46l8-8M80 50l8-8' stroke='%23ffd23f' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='40' r='2.5' fill='%23fff'/%3E%3C/svg%3E");
+  background-size: 90px 90px; border-radius: 6px !important; }
+
+.m-aqua { background: linear-gradient(180deg, #a9e0ff 0%, #47acef 48%, #1d85d6 100%); border-radius: 16px !important; box-shadow: inset 0 0 0 1px rgba(0,60,120,.35); }
+.m-aqua::before { inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 1px, transparent 1px 4px); }
+.m-aqua::after { left: 6%; right: 6%; top: 4%; height: 42%; border-radius: 14px 14px 40% 40%; background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.08)); }
+
+.m-swiss { background-color: #e2231a; background-image: linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px), linear-gradient(0deg, rgba(255,255,255,.28) 1px, transparent 1px); background-size: 25% 100%, 100% 33.3%; background-position: -1px 0, 0 1px; border-radius: 0 !important; }
+
+.m-flat { background: #1abc9c; border-radius: 6px !important; }
+.m-flat::before { inset: 0; background: linear-gradient(135deg, transparent 52%, rgba(0,0,0,.14) 52%); }
+
+.m-material { background: linear-gradient(#303f9f 0 17%, #3f51b5 17%); border-radius: 4px !important; box-shadow: 0 2px 4px rgba(0,0,0,.22), 0 8px 18px rgba(0,0,0,.18); }
+.m-material::after { right: 10px; bottom: 10px; width: 22px; height: 22px; border-radius: 50%; background: #ff4081; box-shadow: 0 3px 6px rgba(0,0,0,.3); z-index: 3; }
+
+.m-bento { background-color: #e9e4dc; border-radius: 18px !important; background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='150'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.1' stroke-width='1.5'%3E%3Crect x='8' y='8' width='58' height='70' rx='12'/%3E%3Crect x='72' y='8' width='40' height='32' rx='10'/%3E%3Crect x='8' y='84' width='34' height='58' rx='10'/%3E%3Crect x='48' y='84' width='64' height='58' rx='12'/%3E%3C/g%3E%3Crect x='72' y='46' width='40' height='32' rx='10' fill='%23ff7a1a'/%3E%3C/svg%3E");
+  background-size: cover; background-position: center; }
+
+.m-skeuomorphism { background-color: #7a4a25; border-radius: 12px !important; background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),
+  linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.18));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -2px 6px rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.3); }
+.m-skeuomorphism::after { inset: 6px; border-radius: 8px; border: 1.6px dashed rgba(255,236,210,.55); }
+
+.m-neumorphism { background: #e0e5ec; border-radius: 18px !important; box-shadow: 7px 7px 14px #b9bfc8, -7px -7px 14px #ffffff; overflow: hidden; }
+.m-neumorphism::before { left: 12%; right: 12%; bottom: 8%; height: 14%; border-radius: 99px; box-shadow: inset 4px 4px 8px #b9bfc8, inset -4px -4px 8px #ffffff; }
+
+.m-claymorphism { background: #ffcfb3; border-radius: 24px !important; box-shadow: inset -8px -10px 16px rgba(170,80,30,.16), inset 8px 10px 16px rgba(255,255,255,.75), 0 10px 22px rgba(255,140,90,.28); }
+
+.m-glassmorphism { background:
+  radial-gradient(circle at 22% 28%, #ff8bd1 0 18%, transparent 40%),
+  radial-gradient(circle at 82% 72%, #6f9dff 0 18%, transparent 42%),
+  radial-gradient(circle at 74% 18%, #b08bff 0 15%, transparent 38%), #ece6ff; border-radius: 16px !important; }
+.m-glassmorphism::before { inset: 8px; border-radius: 12px; background: rgba(255,255,255,.34); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.75); }
+
+.m-liquid { background: linear-gradient(160deg, #eef8fd, #cfe9f6 60%, #bfe2f2); border-radius: 20px !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), inset 0 -12px 22px rgba(90,160,210,.22); }
+.m-liquid::before { left: -20%; top: -30%; width: 80%; height: 70%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.95), transparent); }
+.m-liquid::after { right: -10%; bottom: -20%; width: 70%; height: 55%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,170,210,.35), transparent); }
+
+@media (prefers-color-scheme: dark) {
+  .m-rohling { background-color: #3b3a37; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.2px); }
+  .m-bento { background-color: #2f2c28; }
+  .m-neumorphism { background: #2b2e33; box-shadow: 6px 6px 12px #1c1e22, -6px -6px 12px #3a3e45; }
+  .m-neumorphism::before { box-shadow: inset 4px 4px 8px #1c1e22, inset -4px -4px 8px #3a3e45; }
+  .m-glassmorphism { background:
+    radial-gradient(circle at 22% 28%, #c2409b 0 18%, transparent 40%),
+    radial-gradient(circle at 82% 72%, #3758c9 0 18%, transparent 42%),
+    radial-gradient(circle at 74% 18%, #6a3fd0 0 15%, transparent 38%), #1e1a33; }
+  .m-glassmorphism::before { background: rgba(255,255,255,.10); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+  .m-liquid { background: linear-gradient(160deg, #23313a, #1b2a33 60%, #172530); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 0 -12px 22px rgba(90,160,210,.18); }
+  .m-liquid::before { background: radial-gradient(closest-side, rgba(255,255,255,.22), transparent); }
+  .m-claymorphism { box-shadow: inset -8px -10px 16px rgba(170,80,30,.2), inset 8px 10px 16px rgba(255,255,255,.6), 0 10px 22px rgba(0,0,0,.35); }
+}

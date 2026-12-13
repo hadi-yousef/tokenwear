@@ -1,0 +1,75 @@
+/* Zweiter Teil der Regeln des Bereichs Tokenwear (nach buehne.css in der Kaskade). */
+.werkzeuge { position: absolute; top: 18px; right: 18px; display: flex; gap: 6px; z-index: 3; }
+.werkzeuge button { height: 30px; padding: 0 10px; border-radius: 8px; background: color-mix(in oklab, var(--feld) 74%, transparent); backdrop-filter: blur(12px); display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.10); }
+.werkzeuge svg { width: 15px; height: 15px; }
+.rahmen { position: absolute; left: 62%; top: 50%; display: none; border: 1.5px dashed color-mix(in oklab, var(--ink) 40%, transparent); border-radius: 4px; transform: translate(-50%, -54%); pointer-events: none; z-index: 2; }
+.rahmen span { position: absolute; top: -22px; left: 0; font-size: 12px; color: var(--ink2); font-weight: 600; }
+.ausrueste { position: absolute; top: 18px; left: 22px; z-index: 3; display: none; gap: 8px; }
+.app.probiert .ausrueste { display: flex; }
+.app.zuschnitt .rahmen { display: block; }
+
+/* Fehlende Kombination */
+.fehlkarte { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 360px; padding: 18px; border-radius: 14px; background: var(--feld); box-shadow: 0 12px 40px rgba(0,0,0,.18); z-index: 4; display: none; }
+.app.fehlt .fehlkarte { display: block; }
+.fehlkarte h4 { margin: 0 0 4px; font: 600 17px/1.25 var(--sys); }
+.fehlkarte p { margin: 0 0 12px; color: var(--ink2); }
+.fehlkarte dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 14px; }
+.fehlkarte dt { color: var(--ink2); }
+.fehlkarte dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.fortschritt { display: none; margin-bottom: 12px; }
+.fehlkarte.laeuft .fortschritt { display: block; }
+.balken { height: 6px; border-radius: 3px; background: var(--f3); overflow: hidden; }
+.balken i { display: block; height: 100%; width: 0; background: var(--blau); border-radius: 3px; transition: width .25s linear; }
+.schritte { display: flex; justify-content: space-between; margin-top: 7px; color: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.fehlkarte .reihe { display: flex; gap: 8px; justify-content: flex-end; }
+.hinweis-entwurf { display: none; margin-top: 10px; color: var(--ink2); font-size: 12px; }
+.fehlkarte.fertig .hinweis-entwurf { display: block; }
+
+/* Tastenleiste */
+.tasten { display: flex; align-items: center; gap: 18px; padding: 0 20px; background: var(--feld); border-top: 1px solid var(--l); color: var(--ink2); font-size: 12px; }
+.tasten span { display: inline-flex; gap: 6px; align-items: center; }
+.meldung { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%) translateY(20px); opacity: 0; background: var(--ink); color: var(--feld); padding: 9px 14px; border-radius: 10px; font-weight: 500; transition: .25s ease; z-index: 9; pointer-events: none; }
+.meldung.an { opacity: 1; transform: translateX(-50%); }
+
+/* Handy */
+@media (max-width: 700px) {
+  body { overflow: auto; }
+  .app { grid-template-rows: 48px auto auto; height: auto; min-height: 100vh; }
+  .kopf { padding: 0 12px; gap: 8px; }
+  .kopf .unter, .alle-k kbd, .pc span, .tasten { display: none; }
+  .mitte { grid-template-columns: minmax(0, 1fr); }
+  .panel { min-width: 0; }
+  .figur, .boden { left: 50%; }
+  .kopf .haupt { padding: 0 10px; }
+  .buehne { order: -1; height: 560px; }
+  .figur { height: 340px; bottom: 196px; }
+  .boden { bottom: 180px; width: 240px; }
+  .schild { left: 16px; bottom: 16px; max-width: 70%; }
+  .schild h3 { font-size: 40px; margin: 4px 0 0; }
+  .schild p { display: none; }
+  .stile { right: 14px; bottom: 16px; }
+  .stile small { display: none; }
+  .werkzeuge { top: 12px; right: 12px; }
+  .werkzeuge button span { display: none; }
+  .panel { border-right: 0; }
+  .panel-innen { padding: 16px; overflow: visible; }
+  .garnituren { grid-template-columns: repeat(3, 152px) 44px; overflow-x: auto; margin: 0 -16px 18px; padding: 2px 16px; }
+  .belegung { grid-template-columns: 1fr 1fr 1fr; }
+  .fach.gross { grid-row: auto; grid-column: span 3; }
+  .fach.gross .flaeche { height: 150px; }
+  .fach.gross .flaeche img { height: 220%; bottom: auto; top: 6px; }
+  .fach.klein .flaeche { height: 92px; }
+  .fach .bez kbd { display: none; }
+  .raster { grid-template-columns: repeat(3, 1fr); padding: 2px 16px 24px; }
+  .auswahl-kopf, .werkzeug, .filter { padding-left: 16px; padding-right: 16px; }
+  .reiter { overflow-x: auto; }
+  .fehlkarte { width: calc(100% - 32px); }
+  .app.waehlt .buehne { position: sticky; top: 0; height: 330px; z-index: 6; }
+  .app.waehlt .figur { height: 240px; bottom: 58px; }
+  .app.waehlt .boden { bottom: 44px; width: 200px; }
+  .app.waehlt .schild { bottom: 12px; }
+  .app.waehlt .schild h3 { font-size: 24px; margin: 2px 0 0; }
+  .app.waehlt .schild .ueber, .app.waehlt .stile, .app.waehlt .werkzeuge { display: none; }
+  .ausrueste { top: 12px; left: 12px; }
+  .kopf-garn { flex-wrap: wrap; }
+}

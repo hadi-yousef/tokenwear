@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de" data-design="apple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<link rel="icon" href="favicon.png"><!-- App-Symbol (64 px aus app/icon.swift), sonst fragt der Browser nach /favicon.ico und bekommt 404 -->
+<!-- Schlüssel für das Fenster: muss vor allen Modulen laden. Ohne dieses Skript gehen Karten und alles, was etwas auslöst, nicht -->
+<script src="fenster.js"></script>
+<!-- Hülle: Farben, Schrift, Felder, Blätter (Code für das Fenster), Hinweis „Neu laden“ -->
+<link rel="stylesheet" href="engine.css">
+<link rel="stylesheet" href="design-apple.css">
+<link rel="stylesheet" href="websites.css">
+<link rel="stylesheet" href="vorlage.css">
+<!-- Werkzeuge live: Leiste mit den Aktionen der Agenten, Karten zum Erlauben, public/aktionen-live.js -->
+<link rel="stylesheet" href="aktionen.css">
+<!-- Katalog der Stile und Skins (window.STILE, window.TOKENWEAR), vor engine.js; Rahmen: Stilwelten und Tokenwear füllen das Fenster,
+     ihre Stylesheets laufen je im eigenen Shadow DOM (public/tokenwear/kern.js) -->
+<script src="tokenwear/stile.js"></script>
+<script src="tokenwear/daten.js"></script>
+<link rel="stylesheet" href="tokenwear/rahmen.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top" id="top">
+    <div class="ampel" id="ampel"><i></i><i></i><i></i></div>
+    <div class="top-links" id="top-links"></div>
+    <div class="top-rechts" id="top-rechts"></div>
+  </header>
+  <div class="mitte" id="mitte">
+    <section class="feld" id="links"></section>
+    <section class="feld" id="mmitte"></section>
+    <section class="feld" id="rechts"></section>
+  </div>
+  <footer class="seiten" id="seiten">
+    <div class="st-l" id="st-l"></div>
+    <nav class="pages" id="pages"></nav>
+    <div class="st-r" id="st-r"></div>
+  </footer>
+</div>
+<script type="module" src="engine.js"></script>
+<script type="module" src="neuladen.js"></script>
+</body>
+</html>

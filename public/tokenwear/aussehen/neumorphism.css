@@ -1,0 +1,103 @@
+/* Aussehen „Neumorphism“: liegt als letztes Stylesheet über dem Standard-Aussehen (public/tokenwear/kern.js, aussehenSetzen); ohne diese Datei
+   ist es genau das Standard-Aussehen. Weiche Karten auf einer Materialfarbe, Zustände in Farbe gegen den schwachen Kontrast des Stils:
+   Akzent für Auswahl und Hauptknopf, Grün fertig, Orange braucht dich. */
+:host {
+  --nm-grund: #e3e8ef; --nm-hell: #ffffff; --nm-dunkel: #b0bccd;
+  --nm-text: #262a45; --nm-text2: #50557a; --nm-text3: #7f84a3; --nm-akzent: #6d5dfc; --nm-akzent-text: #4f3fe0;
+  --nm-hoch: 8px 8px 18px var(--nm-dunkel), -8px -8px 18px var(--nm-hell);
+  --nm-hoch-gross: 14px 14px 30px var(--nm-dunkel), -12px -12px 26px var(--nm-hell);
+  --nm-hoch-klein: 3px 3px 7px var(--nm-dunkel), -3px -3px 7px var(--nm-hell);
+  --nm-tief: inset 4px 4px 9px var(--nm-dunkel), inset -4px -4px 9px var(--nm-hell);
+  --nm-tief-klein: inset 2px 2px 5px var(--nm-dunkel), inset -2px -2px 5px var(--nm-hell);
+  --nm-leuchten: 0 8px 18px color-mix(in oklab, var(--nm-akzent) 42%, transparent);
+  --fenster: var(--nm-grund); --feld: var(--nm-grund); --f2: var(--nm-grund); --f3: var(--nm-grund); --f4: var(--nm-grund);
+  --ink: var(--nm-text); --ink2: var(--nm-text2); --ink3: var(--nm-text3); --l: transparent;
+  --blau: var(--nm-akzent); --blau-zeile: color-mix(in oklab, var(--nm-akzent) 10%, transparent);
+  --gruen: #1f9d55; --orange: #e07b00;
+  --sys: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --kachel-rand: var(--nm-hoch); --kachel-hoch: var(--nm-hoch-gross);
+}
+@media (prefers-color-scheme: dark) {
+  :host { --nm-grund: #23262c; --nm-hell: #2f333b; --nm-dunkel: #15171b; --nm-text: #eef0fa; --nm-text2: #b4b8d3; --nm-text3: #868aa3;
+    --nm-akzent: #8f82ff; --nm-akzent-text: #b3a9ff; --gruen: #34d399; --orange: #ffa94d; }
+}
+
+/* Kopf als weiche Leiste, darunter drei schwebende Karten */
+.kopf { background: var(--nm-grund); border-bottom: 0; position: relative; z-index: 8; box-shadow: 0 8px 18px -10px var(--nm-dunkel); }
+.mitte { background: var(--nm-grund); gap: 22px; padding: 18px 22px 14px; }
+.panel, #bauplan { border-right: 0; background: var(--nm-grund); border-radius: 26px; box-shadow: var(--nm-hoch-gross); }
+.panel-innen { padding: 18px 16px 22px; }
+.buehne { border-radius: 26px; box-shadow: var(--nm-hoch-gross); }
+.tasten { background: var(--nm-grund); border-top: 0; }
+
+/* Hauptknopf gefüllt und leuchtend, sonst weiche Knöpfe */
+.knopf { background: var(--nm-grund); color: var(--nm-text); border-radius: 12px; box-shadow: var(--nm-hoch-klein); }
+.knopf:hover { background: var(--nm-grund); }
+.knopf:active { box-shadow: var(--nm-tief-klein); }
+.knopf.haupt { background: var(--nm-akzent); color: #fff; box-shadow: var(--nm-leuchten), -3px -3px 8px var(--nm-hell); }
+.knopf.haupt:disabled, .knopf.haupt:disabled:hover { background: var(--nm-grund); color: var(--nm-text3); box-shadow: var(--nm-tief-klein); }
+.alle-k { background: color-mix(in oklab, var(--nm-akzent) 12%, var(--nm-grund)); color: var(--nm-akzent-text); }
+.alle-k kbd { background: var(--nm-grund); color: var(--nm-akzent-text); box-shadow: var(--nm-tief-klein); }
+.knopf.einst { width: 30px; height: 30px; border-radius: 50%; color: var(--nm-text2); }
+.pc { background: var(--nm-grund); border-radius: 12px; box-shadow: var(--nm-tief-klein); color: var(--nm-text2); }
+kbd { background: var(--nm-grund); color: var(--nm-text2); border-radius: 6px; box-shadow: var(--nm-hoch-klein); }
+.zu-welten { color: var(--nm-akzent-text); }
+
+/* Garnituren: gewählte getönt, mit Akzent am Namen */
+.garnituren { gap: 10px; }
+.garnitur { background: var(--nm-grund); border-radius: 16px; box-shadow: var(--nm-hoch); }
+.garnitur:hover { background: var(--nm-grund); }
+.garnitur.an { background: color-mix(in oklab, var(--nm-akzent) 11%, var(--nm-grund)); box-shadow: var(--nm-tief-klein), 0 0 0 2px var(--nm-akzent); }
+.garnitur.an b { color: var(--nm-akzent-text); }
+.garnitur .offen { color: var(--orange); }
+.neu-g { color: var(--nm-akzent); }
+.garn-seg { background: var(--nm-grund); box-shadow: var(--nm-tief-klein); border-radius: 12px; padding: 3px; }
+.garn-seg button.an { background: var(--nm-akzent); color: #fff; box-shadow: var(--nm-leuchten); }
+
+/* Belegung */
+.belegung { gap: 18px 14px; }
+.fach .flaeche { border-radius: 18px; box-shadow: var(--nm-hoch); }
+.fach.klein .flaeche { background: var(--nm-grund); }
+.fach:hover .flaeche { transform: translateY(-2px); box-shadow: var(--nm-hoch), 0 0 0 2px var(--nm-akzent); }
+.fach .flaeche kbd { background: var(--nm-grund); box-shadow: var(--nm-tief-klein); color: var(--nm-text2); }
+.mixmarke { background: var(--nm-akzent); color: #fff; }
+
+/* Renderliste: weiche Zeilen mit farbigen Marken */
+.zeile { background: var(--nm-grund); border-radius: 14px; box-shadow: var(--nm-hoch-klein); margin-bottom: 10px; }
+.zeile .status { padding: 4px 10px; border-radius: 10px; color: var(--gruen); background: color-mix(in oklab, var(--gruen) 13%, var(--nm-grund)); font-weight: 600; }
+.zeile .status svg { color: var(--gruen); }
+.zeile .knopf { background: color-mix(in oklab, var(--orange) 16%, var(--nm-grund)); color: color-mix(in oklab, var(--orange) 80%, var(--nm-text)); box-shadow: none; font-weight: 650; }
+
+/* Bühne */
+.segment, .kopf .segment { background: var(--nm-grund); box-shadow: var(--nm-tief); border-radius: 14px; padding: 4px; backdrop-filter: none; }
+.segment button { border-radius: 10px; color: var(--nm-text2); }
+.segment button.an { background: var(--nm-akzent); color: #fff; box-shadow: var(--nm-leuchten); }
+.plan-knopf, .vs-schild, .werkzeuge button { background: var(--nm-grund); color: var(--nm-text); border-radius: 12px; box-shadow: var(--nm-hoch-klein); backdrop-filter: none; }
+
+.plan-knopf.an { background: var(--nm-akzent); color: #fff; box-shadow: var(--nm-leuchten); }
+
+/* Bauplan */
+.plankopf, .planaktionen { border-top: 0; }
+.planreiter { border-bottom: 0; margin: 0 18px 6px; padding: 4px; gap: 4px; border-radius: 14px; box-shadow: var(--nm-tief); }
+.planreiter button { padding: 6px 12px; border-radius: 10px; border-bottom: 0; }
+.planreiter button[aria-pressed=true] { background: var(--nm-akzent); color: #fff; box-shadow: var(--nm-leuchten); }
+
+/* Auswahl, Blätter: Namen nicht mitten im Wort trennen (welten.css bricht sonst überall um), lieber nach Silben */
+.raster { padding: 2px 14px 20px; gap: 14px 10px; }
+.kachel .kname { overflow-wrap: normal; hyphens: auto; }
+.reiter { border-bottom: 0; }
+.reiter button.an { color: var(--nm-akzent-text); }
+.suchfeld, .sortier { background: var(--nm-grund); box-shadow: var(--nm-tief-klein); border-radius: 12px; }
+.filter button { background: var(--nm-grund); box-shadow: var(--nm-hoch-klein); }
+.filter button.an { background: var(--nm-akzent); color: #fff; box-shadow: var(--nm-leuchten); }
+.kachel .flaeche { border-radius: 18px; box-shadow: var(--nm-hoch); }
+.kachel.gewaehlt .flaeche, .kachel:focus-visible .flaeche { box-shadow: var(--nm-hoch), 0 0 0 3px var(--nm-akzent); }
+.blatt { background: var(--nm-grund); border-radius: 0 0 24px 24px; box-shadow: var(--nm-hoch-gross); }
+.fehlkarte { background: var(--nm-grund); border-radius: 22px; box-shadow: var(--nm-hoch-gross); }
+
+/* Stilwelten */
+.wand { gap: 28px; padding: 24px 28px 36px; }
+.welt, .weltrahmen { border-radius: 24px; }
+.welt { box-shadow: var(--nm-hoch); }
+@media (hover: hover) { .welt:hover { transform: translateY(-3px); box-shadow: var(--nm-hoch-gross), 0 0 0 2px var(--nm-akzent); } }
+.kopf .segment button.an .zahl { color: rgba(255,255,255,.8); }

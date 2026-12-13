@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to Tokenwear. Versions follow `engine.json` → `version`.
+
+## 0.6.0 – first public version
+
+- Style worlds: the start page shows the twelve styles and the blank figure, each rendered live from its tokens.
+- Figure: pick a skin, mix accessories from other styles layer by layer (colour, type, shape, surface, depth, components, grid, motion), save outfits, mark favourites.
+- Blueprint for every style and mix: `DESIGN.md`, `tokens.css`, checked sources, a design sheet and a live preview of a website, a desktop program and a phone app; export `DESIGN.md` into a folder of your choice.
+- Two looks for the app itself: standard and Neumorphism.
+- Tools for agents: an MCP server and a JSON command line (`werkzeuge/tokenwear.mjs`) with the same commands; every call is shown live in the window, risky ones need a click there.
+- Updates from GitHub Releases, checked with the project's own Ed25519 release key, the checksum, the bundle identifier and the version.
+- Optional: copy outfits once from an older data folder on first start (setting `uebernahme`).

@@ -1,0 +1,45 @@
+/* Richtung A „Familie auf der Bühne“: Die Ansicht der Bühne wird „Figur | Vorschau“, der Bauplan ein eigener Knopf daneben.
+   In der Vorschau zeigt die Bühne Website, Programm und Handy-App auf einmal, für den Skin oder die Mischung, die gerade angezogen ist. */
+.ansichtleiste { position: absolute; top: 14px; left: 4%; z-index: 6; display: flex; align-items: center; gap: 8px; }
+.ansichtleiste .ansicht { position: static; }
+.plan-knopf { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 8px; color: var(--ink); background: var(--f2);
+  font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.plan-knopf svg { width: 15px; height: 15px; }
+.plan-knopf.an { color: var(--blau); background: color-mix(in oklab, var(--blau) 14%, var(--feld)); }
+.app.vorschau-an #buehne > :is(.figur, .boden, .musterbogen, .schild, .stile, .werkzeuge, .mixhinweis, .fehlkarte, .deko, .weltkopf) { display: none !important; }
+.vorschau { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; gap: 16px; padding: 66px 4% 3%; }
+.vorschau .vs-kopf h2 { margin: 0; font-size: clamp(26px, 4.6cqw, 50px); line-height: 1; }
+.vorschau .vs-kopf p { margin: 8px 0 0; font: 500 13px/1.35 var(--sys); opacity: .74; }
+.vorschau > .vs-box { flex: 1; }
+
+.vorschau .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.app.vorschau-an .ausrueste { top: 16px; right: 4%; bottom: auto; left: auto; }
+.vs-kopf .anprobe { display: none; }
+.app.probiert .vs-kopf .anprobe { display: inline-block; margin-bottom: 4px; padding: 2px 5px; border-radius: 3px; color: var(--ink); background: var(--feld); font: 600 11px var(--sys); }
+@container (max-width: 470px) {
+  .app.vorschau-an.probiert .ausrueste { top: 54px; }
+  .app.probiert .vorschau { padding-top: 92px; }
+}
+@container (max-width: 350px) {
+  .ansichtleiste { gap: 4px; }
+  .ansichtleiste .segment button, .ansichtleiste .plan-knopf { padding-inline: 6px; }
+  .werkzeuge { top: 52px; }
+}
+
+/* ── Ein Gerät live: das gewählte Gerät nimmt die Bühne, oben die Wahl der Geräte und ✕ ── */
+.vorschau .vs-kopf[hidden], .vorschau .vs-box[hidden], .vs-fokus[hidden] { display: none; }
+.vs-fokus { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.vs-wahl { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vs-wahl .segment { flex: none; }
+.vs-wahl-name { margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 13px var(--sys); opacity: .72; }
+.vs-zu { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; color: var(--ink); background: var(--f2); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.vs-zu:hover { background: var(--f3); }
+.vs-zu svg { width: 15px; height: 15px; }
+.vs-buehne-live { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-height: 0; }
+.vs-live { min-height: 0; animation: vs-auf .22s ease-out; }
+@keyframes vs-auf { from { opacity: 0; transform: scale(.975); } }
+@media (prefers-reduced-motion: reduce) { .vs-live { animation: none; } }
+@container (max-width: 560px) {
+  .vs-wahl .segment button { padding-inline: 7px; }
+  .vs-wahl-name { display: none; }
+}

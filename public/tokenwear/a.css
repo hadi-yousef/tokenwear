@@ -1,0 +1,170 @@
+/* Regeln des Bereichs Tokenwear (public/bereiche/tokenwear.js), :root und body → :host, weil der Bereich in einem eigenen Shadow DOM läuft.
+   Reihenfolge: muster.css, a.css, buehne.css, a-buehne.css, welten.css. */
+:host {
+  --fenster: #ececee; --feld: #ffffff; --f2: #f5f5f7; --f3: #e8e8ed; --f4: #d9d9de;
+  --ink: #1d1d1f; --ink2: #6e6e73; --ink3: #8e8e93; --l: rgba(0,0,0,.08);
+  --blau: #007aff; --blau-zeile: rgba(0,122,255,.10); --gruen: #34c759; --orange: #ff9500; --rot: #ff3b30;
+  --stil: #ffe500;
+  --buehne: color-mix(in oklab, var(--stil) 24%, #f3f2ee);
+  --boden: rgba(40,30,0,.16);
+  --rund: "SF Pro Rounded", system-ui, sans-serif;
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :host {
+    --fenster: #161618; --feld: #1c1c1e; --f2: #2c2c2e; --f3: #3a3a3c; --f4: #48484a;
+    --ink: #f5f5f7; --ink2: #aeaeb2; --ink3: #8e8e93; --l: rgba(255,255,255,.08);
+    --blau: #0a84ff; --blau-zeile: rgba(10,132,255,.16); --gruen: #30d158; --orange: #ff9f0a; --rot: #ff453a;
+    --buehne: #0d0d0f; --boden: rgba(0,0,0,.55);
+  }
+}
+* { box-sizing: border-box; }
+:host { display: block; height: 100%;  font: 13px/1.35 var(--sys); color: var(--ink); background: var(--fenster); -webkit-font-smoothing: antialiased; overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.app { display: grid; grid-template-rows: 52px 1fr 34px; height: 100%; }
+
+/* Kopfleiste */
+.kopf { display: flex; align-items: center; gap: 14px; padding: 0 16px 0 20px; background: var(--feld); border-bottom: 1px solid var(--l); }
+.kopf h1 { font: 600 15px/1 var(--sys); margin: 0; }
+.zu-welten { display: inline-flex; align-items: center; gap: 1px; margin: 0 -4px 0 -6px; padding: 4px 6px 4px 2px; border-radius: 6px; color: var(--blau); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.zu-welten svg { width: 17px; height: 17px; }
+.zu-welten:hover { background: var(--blau-zeile); }
+.zu-welten:focus-visible { outline: 2px solid var(--blau); outline-offset: 1px; }
+.kopf .unter { color: var(--ink2); }
+.kopf .luecke { flex: 1; }
+.pc { display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border-radius: 7px; background: var(--f2); color: var(--ink2); }
+.pc i { width: 8px; height: 8px; border-radius: 50%; background: var(--gruen); }
+.pc.arbeitet i { background: var(--orange); }
+.knopf { height: 28px; padding: 0 12px; border-radius: 7px; background: var(--f3); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+.knopf:hover { background: var(--f4); }
+.knopf.haupt { background: var(--blau); color: #fff; }
+.knopf.haupt:hover { filter: brightness(1.08); }
+.knopf:disabled { opacity: .6; cursor: default; filter: none; }
+.knopf svg { width: 15px; height: 15px; }
+/* „Alle anzeigen“ aus den Garnituren herausgehoben, ersetzt „Skins suchen“ */
+.alle-k { padding: 0 8px 0 10px; color: var(--blau); background: var(--blau-zeile); font-weight: 600; }
+.alle-k:hover { background: color-mix(in oklab, var(--blau) 17%, transparent); }
+.alle-k kbd { margin-left: 4px; color: var(--blau); background: color-mix(in oklab, var(--blau) 12%, transparent); }
+.alle-k:focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
+kbd { font: 500 11px/1 var(--sys); color: var(--ink2); background: var(--f3); border-radius: 4px; padding: 3px 5px; min-width: 18px; text-align: center; display: inline-block; }
+
+/* Mitte */
+.mitte { display: grid; grid-template-columns: 600px 1fr; min-height: 0; }
+.panel { background: var(--feld); border-right: 1px solid var(--l); display: flex; flex-direction: column; min-height: 0; }
+.panel-innen { padding: 18px 24px 20px; overflow: auto; flex: 1; }
+.abschnitt { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 10px; }
+.abschnitt h2 { font: 600 15px/1.2 var(--sys); margin: 0; }
+.abschnitt .link { color: var(--blau); font-weight: 500; }
+.titel-link { display: inline-flex; align-items: center; gap: 1px; font: inherit; border-radius: 5px; }
+.titel-link svg { width: 15px; height: 15px; color: var(--ink3); transition: transform .15s ease; }
+.titel-link:hover svg { color: var(--ink2); transform: translateX(2px); }
+.titel-link:focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
+.abschnitt .zahl { color: var(--ink3); font-variant-numeric: tabular-nums; }
+
+/* Garnituren */
+.garnituren { display: grid; grid-template-columns: repeat(3, 1fr) 44px; gap: 8px; margin-bottom: 22px; }
+.garnitur { display: flex; align-items: center; gap: 9px; padding: 6px; border-radius: 10px; background: var(--f2); text-align: left; min-width: 0; }
+.garnitur:hover { background: var(--f3); }
+.garnitur.an { box-shadow: 0 0 0 2px var(--blau); background: var(--blau-zeile); }
+.garnitur .offen { color: var(--orange); font-weight: 600; }
+.knopf.haupt:disabled { background: var(--f3); color: var(--ink2); opacity: 1; }
+.kopf-garn { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.kopf-garn .zurueck { margin: 0; }
+.garn-seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--f2); }
+.garn-seg button { height: 26px; padding: 0 10px; border-radius: 6px; color: var(--ink2); font-weight: 500; font-size: 12.5px; white-space: nowrap; }
+.garn-seg button.an { background: var(--feld); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.14); }
+.kachel.probe-an .flaeche { box-shadow: 0 0 0 2.5px var(--feld), 0 0 0 5px color-mix(in oklab, var(--blau) 45%, transparent); }
+.entwurf-hinweis { color: var(--ink2); font-size: 12px; margin-top: 6px; }
+.schleier { position: fixed; inset: 0; background: rgba(0,0,0,.28); display: none; z-index: 20; }
+.schleier.an { display: block; }
+.blatt { position: fixed; left: 50%; top: 52px; transform: translateX(-50%); width: 460px; max-width: calc(100% - 24px); background: var(--feld); border-radius: 0 0 14px 14px; box-shadow: 0 18px 48px rgba(0,0,0,.28); padding: 18px; display: none; z-index: 21; }
+.blatt.an { display: block; }
+.blatt h4 { margin: 0 0 6px; font: 600 17px/1.25 var(--sys); }
+.blatt p { margin: 0 0 14px; color: var(--ink2); }
+.blatt .reihe { display: flex; gap: 8px; justify-content: flex-end; }
+.blatt .liste { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.blatt .liste .garnitur { width: 100%; }
+.garnitur .mini { width: 40px; height: 40px; border-radius: 7px; overflow: hidden; flex: none; position: relative; }
+.garnitur .mini img { position: absolute; left: 50%; top: 2px; height: 120px; transform: translateX(-50%); }
+.garnitur b { display: block; font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.garnitur span { display: block; color: var(--ink2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.garnitur .txt { min-width: 0; }
+.neu-g { justify-content: center; color: var(--ink2); }
+.neu-g svg { width: 18px; height: 18px; }
+
+/* Belegung: alle Fächer auf einen Blick */
+.belegung { display: grid; grid-template-columns: 186px repeat(3, 1fr); gap: 14px 12px; }
+.fach { text-align: left; display: flex; flex-direction: column; gap: 7px; border-radius: 12px; }
+.fach .flaeche { position: relative; border-radius: 10px; overflow: hidden; display: block; transition: transform .18s ease, box-shadow .18s ease; }
+.fach:hover .flaeche { transform: translateY(-2px); }
+.fach:focus-visible { outline: none; }
+.fach:focus-visible .flaeche { box-shadow: 0 0 0 3px var(--blau); }
+.fach .bez { display: flex; flex-direction: column; min-width: 0; }
+.fach .bez small { color: var(--ink2); font-size: 12px; }
+.fach .bez b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fach .flaeche kbd { position: absolute; top: 7px; right: 7px; z-index: 3; background: color-mix(in oklab, var(--feld) 80%, transparent); }
+.fach.gross { grid-row: span 2; }
+.fach.gross .flaeche { height: 262px; }
+.fach.gross .flaeche img { position: absolute; left: 50%; bottom: 10px; height: 90%; transform: translateX(-50%); }
+.fach.klein .flaeche { height: 104px; background: var(--f2); }
+.fach.klein .flaeche img { position: absolute; left: 50%; transform: translateX(-50%); }
+.fach .fehlt { position: absolute; left: 8px; bottom: 8px; background: var(--orange); color: #fff; font-weight: 600; font-size: 11.5px; padding: 3px 7px; border-radius: 6px; }
+
+/* Renderliste */
+.renderliste { margin-top: 24px; }
+.zeile { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 10px; border-radius: 8px; background: var(--f2); margin-bottom: 6px; }
+.zeile .mini2 { width: 28px; height: 28px; border-radius: 6px; overflow: hidden; position: relative; flex: none; }
+.zeile .mini2 img { position: absolute; left: 50%; top: 1px; height: 84px; transform: translateX(-50%); }
+.zeile .was { flex: 1; min-width: 0; }
+.zeile .was b { font-weight: 600; }
+.zeile .was span { color: var(--ink2); }
+.zeile .status { display: flex; align-items: center; gap: 6px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.zeile .status svg { width: 15px; height: 15px; color: var(--gruen); }
+.zeile .knopf { height: 26px; }
+
+/* Auswahl (Raster eines Fachs) */
+.auswahl { display: none; flex-direction: column; min-height: 0; flex: 1; }
+.app.waehlt .auswahl { display: flex; }
+.app.waehlt .uebersicht { display: none; }
+.auswahl-kopf { padding: 14px 20px 0; }
+.zurueck { display: inline-flex; align-items: center; gap: 4px; color: var(--blau); font-weight: 500; margin-bottom: 10px; }
+.zurueck svg { width: 16px; height: 16px; }
+.reiter { display: flex; gap: 4px; border-bottom: 1px solid var(--l); }
+.reiter button { padding: 8px 10px 10px; color: var(--ink2); font-weight: 500; position: relative; display: inline-flex; gap: 6px; align-items: baseline; }
+.reiter button small { color: var(--ink3); font-variant-numeric: tabular-nums; font-size: 12px; }
+.reiter button.an { color: var(--ink); }
+.reiter button.an::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--blau); }
+.werkzeug { display: flex; gap: 8px; align-items: center; padding: 12px 20px 10px; }
+.suchfeld { flex: 1; display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px; border-radius: 8px; background: var(--f2); color: var(--ink2); }
+.suchfeld input { flex: 1; border: 0; outline: 0; background: none; font: inherit; color: var(--ink); }
+.suchfeld svg { width: 15px; height: 15px; }
+.sortier { height: 30px; border-radius: 8px; background: var(--f2); padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); }
+.sortier b { color: var(--ink); font-weight: 500; }
+.filter { display: flex; gap: 6px; padding: 0 20px 12px; flex-wrap: wrap; }
+.filter button { height: 26px; padding: 0 10px; border-radius: 13px; background: var(--f2); color: var(--ink2); font-weight: 500; }
+.filter button.an { background: var(--ink); color: var(--feld); }
+.filter button small { opacity: .7; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.raster { padding: 2px 20px 20px; overflow: auto; flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 10px; align-content: start; }
+.kachel { text-align: left; display: flex; flex-direction: column; gap: 5px; position: relative; border-radius: 12px; }
+.kachel .flaeche { height: 126px; border-radius: 10px; position: relative; overflow: hidden; display: block; transition: transform .16s ease, box-shadow .16s ease; }
+.kachel .flaeche img { position: absolute; left: 50%; bottom: -4px; height: 108%; transform: translateX(-50%); }
+.kachel:hover .flaeche { transform: translateY(-2px); }
+.kachel.gewaehlt .flaeche { box-shadow: 0 0 0 2.5px var(--feld), 0 0 0 5px var(--blau); }
+.kachel:focus-visible { outline: none; }
+.kachel:focus-visible .flaeche { box-shadow: 0 0 0 2.5px var(--feld), 0 0 0 5px var(--blau); }
+.kachel .kname { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kachel .kmeta { color: var(--ink2); font-size: 12px; margin-top: -3px; font-variant-numeric: tabular-nums; }
+.kachel .an-marke { position: absolute; top: 6px; left: 6px; height: 20px; padding: 0 6px; border-radius: 6px; background: rgba(0,0,0,.72); color: #fff; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 4px; z-index: 2; }
+.kachel .an-marke svg { width: 12px; height: 12px; }
+.kachel .neu { position: absolute; top: 6px; right: 6px; height: 20px; padding: 0 6px; border-radius: 6px; background: rgba(255,255,255,.94); color: #1d1d1f; box-shadow: 0 1px 2px rgba(0,0,0,.18); font-size: 11px; font-weight: 600; display: flex; align-items: center; z-index: 2; }
+.kachel .stern { position: absolute; right: 6px; bottom: 50px; width: 24px; height: 24px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.86); color: #1d1d1f; z-index: 2; opacity: 0; transition: opacity .15s; }
+.kachel:hover .stern, .kachel .stern.an { opacity: 1; }
+.kachel .stern svg { width: 14px; height: 14px; }
+.kachel .stern.an svg { fill: currentColor; }
+.kachel .fehlt { position: absolute; left: 6px; bottom: 6px; background: var(--orange); color: #fff; font-weight: 600; font-size: 11px; padding: 2px 6px; border-radius: 5px; z-index: 2; }
+.zufall .flaeche { background: var(--f2); display: grid; place-items: center; color: var(--ink2); }
+.zufall .flaeche svg { width: 34px; height: 34px; }
+.option .flaeche { background: var(--f2); }
+
+/* Bühne: Grundregeln in ../gemeinsam/buehne.css (an dieser Stelle der Kaskade) */

@@ -1,0 +1,76 @@
+/* Startseite „Stilwelten“: :root und body → :host (eigener Shadow DOM,
+   public/bereiche/welten.js). Reihenfolge wie dort: buehne.css, welten.css, stilwelten.css. */
+:host {
+  --fenster: #ececee; --feld: #ffffff; --f2: #f5f5f7; --f3: #e8e8ed; --f4: #d9d9de;
+  --ink: #1d1d1f; --ink2: #6e6e73; --ink3: #8e8e93; --l: rgba(0,0,0,.08);
+  --blau: #007aff;
+  --stil: #ffe500; --buehne: #f3f2ee; --boden: rgba(40,30,0,.16);
+  --rund: "SF Pro Rounded", system-ui, sans-serif;
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --kachel-rand: 0 0 0 1px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.06);
+  --kachel-hoch: 0 0 0 1px rgba(0,0,0,.05), 0 14px 34px rgba(0,0,0,.16);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :host {
+    --fenster: #161618; --feld: #1c1c1e; --f2: #2c2c2e; --f3: #3a3a3c; --f4: #48484a;
+    --ink: #f5f5f7; --ink2: #aeaeb2; --ink3: #8e8e93; --l: rgba(255,255,255,.08);
+    --blau: #0a84ff;
+    --kachel-rand: 0 0 0 1px rgba(255,255,255,.07);
+    --kachel-hoch: 0 0 0 1px rgba(255,255,255,.12), 0 14px 34px rgba(0,0,0,.5);
+  }
+}
+* { box-sizing: border-box; }
+:host { display: block; height: 100%; overflow: auto;  font: 13px/1.35 var(--sys); color: var(--ink); background: var(--fenster); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
+
+.kopf { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 16px 0 20px; background: var(--feld); border-bottom: 1px solid var(--l); }
+.marke { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+.marke h1 { font: 600 15px/1 var(--sys); margin: 0; }
+.marke .unter { color: var(--ink2); white-space: nowrap; }
+.luecke { flex: 1; }
+.kopf .segment { background: var(--f2); box-shadow: none; backdrop-filter: none; }
+.kopf .segment button { white-space: nowrap; }
+.kopf .segment button .zahl { margin-left: 5px; color: var(--ink3); font-variant-numeric: tabular-nums; }
+.kopf .segment button.an .zahl { color: var(--ink2); }
+@media (prefers-color-scheme: dark) { .kopf .segment button.an { background: var(--f4); } }
+.knopf { height: 28px; padding: 0 12px; border-radius: 7px; background: var(--f3); color: var(--ink); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; white-space: nowrap; }
+.knopf.haupt { background: var(--blau); color: #fff; }
+.knopf.haupt:hover { filter: brightness(1.08); }
+
+/* Wand der Welten */
+.wand { --spalten: 4; list-style: none; margin: 0 auto; padding: 16px; max-width: 2400px; display: grid; gap: 12px; grid-template-columns: repeat(var(--spalten), minmax(0, 1fr)); }
+@media (max-width: 1279px) { .wand { --spalten: 3; } }
+@media (max-width: 899px) { .wand { --spalten: 2; } }
+@media (max-width: 559px) { .wand { --spalten: 1; } }
+.welt { position: relative; border-radius: 12px; box-shadow: var(--kachel-rand); transition: transform .2s ease, box-shadow .2s ease; }
+.weltrahmen { position: relative; aspect-ratio: 576 / 814; overflow: hidden; border-radius: 12px; }
+/* Die Bühne in Originalgröße, verkleinert auf die Spalte (Faktor --s setzt das Skript) */
+.weltrahmen > .buehne { position: absolute; left: 0; top: 0; width: 576px; height: 814px; transform-origin: 0 0; transform: scale(var(--s, .6)); }
+.wand .figur { transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.oeffnen { position: absolute; inset: 0; z-index: 2; border-radius: 12px; }
+.oeffnen:focus-visible { outline-offset: 3px; }
+.hinweis { position: absolute; right: 10px; bottom: 10px; z-index: 3; pointer-events: none; display: inline-flex; align-items: center; gap: 3px; height: 26px; padding: 0 8px 0 10px; border-radius: 7px; background: var(--feld); color: var(--ink); font: 500 12px/1 var(--sys); box-shadow: 0 1px 3px rgba(0,0,0,.22); opacity: 0; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease; }
+.hinweis svg { width: 12px; height: 12px; }
+.welt:has(.oeffnen:focus-visible) .hinweis { opacity: 1; transform: none; }
+.welt:has(.oeffnen:focus-visible) .figur { transform: translateX(-50%) scale(1.035); }
+@media (hover: hover) {
+  .welt:hover { transform: translateY(-2px); box-shadow: var(--kachel-hoch); }
+  .welt:hover .figur { transform: translateX(-50%) scale(1.035); }
+  .welt:hover .hinweis { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welt, .wand .figur, .hinweis { transition: none; }
+  .welt:hover { transform: none; }
+}
+
+/* Nur für den Rechner gedacht. Schmale Fenster: Kopf zweizeilig. */
+@media (max-width: 700px) {
+  .kopf { position: static; flex-wrap: wrap; gap: 10px 12px; padding: 10px 16px 12px; }
+  .marke { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .kopf .familien { order: 3; display: flex; width: 100%; }
+  .kopf .familien button { flex: 1 1 auto; padding: 0 6px; }
+  .wand { padding: 12px 16px 24px; }
+}

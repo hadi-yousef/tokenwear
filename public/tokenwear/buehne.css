@@ -1,0 +1,27 @@
+/* Grundregeln der Bühne, gemeinsam für den Bereich Tokenwear und die Stilwelten. */
+.buehne { position: relative; overflow: hidden; background: var(--buehne); transition: background .35s ease; }
+.buehne::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+@media (prefers-color-scheme: dark) {
+  .buehne::before { background: radial-gradient(60% 75% at 58% -8%, color-mix(in oklab, var(--stil) 42%, transparent), transparent 70%); transition: background .35s ease; }
+}
+.buehne.b-weiss { --buehne: #fbfbfa; }
+.buehne.b-raster { --buehne: #f6f5f1; background-image: linear-gradient(var(--l) 1px, transparent 1px), linear-gradient(90deg, var(--l) 1px, transparent 1px); background-size: 28px 28px; }
+.buehne.b-nacht { --buehne: #101012; }
+.buehne.b-nacht .schild, .buehne.b-nacht .stile { color: #f5f5f7; }
+.boden { position: absolute; left: 62%; bottom: 58px; width: 420px; height: 64px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, var(--boden), transparent); }
+@media (prefers-color-scheme: dark) { .boden { background: radial-gradient(closest-side, color-mix(in oklab, var(--stil) 30%, transparent), transparent); } }
+.figur { position: absolute; left: 62%; bottom: 78px; height: calc(100% - 128px); max-height: 720px; transform: translateX(-50%); transition: opacity .2s ease, filter .3s ease; filter: drop-shadow(0 18px 24px rgba(0,0,0,.10)); }
+.figur.blass { opacity: .28; filter: grayscale(1); }
+.schild { position: absolute; left: 36px; bottom: 34px; width: 330px; z-index: 3; }
+.schild .ueber { color: var(--ink2); font-weight: 600; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+.schild .ueber .farbe { width: 10px; height: 10px; border-radius: 3px; background: var(--stil); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.schild h3 { font: 900 60px/0.98 var(--rund); letter-spacing: -0.025em; margin: 8px 0 12px; hyphens: manual; }
+.schild p { margin: 0; font-size: 15px; color: var(--ink2); max-width: 340px; }
+.schild .anprobe { display: none; margin-bottom: 8px; color: var(--blau); font-weight: 600; }
+.app.probiert .schild .anprobe { display: block; }
+.stile { position: absolute; right: 32px; bottom: 34px; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.stile small { color: var(--ink2); font-weight: 600; }
+.segment { display: inline-flex; padding: 2px; border-radius: 8px; background: color-mix(in oklab, var(--feld) 70%, transparent); backdrop-filter: blur(12px); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.segment button { height: 28px; padding: 0 12px; border-radius: 7px; font-weight: 500; color: var(--ink2); }
+.segment button.an { background: var(--feld); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.16); }
+.segment button:disabled { opacity: .4; cursor: default; }

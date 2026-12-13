@@ -1,0 +1,319 @@
+{
+  "name": "Tokenwear",
+  "version": "0.6.0",
+  "lizenz": "Apache-2.0",
+  "kurz": "Design-Richtungen als Skins der Tokenwear-Figur: Stilwelten ansehen, Stile mit Accessoires mischen, Bauplan mit DESIGN.md, Quellen und Code.",
+  "port": 4400,
+  "pflicht": {
+    "probeUmgebung": {},
+    "probeNamen": [],
+    "testOrdner": [],
+    "nurGelesen": []
+  },
+  "aktionen": {
+    "vonAussen": "selbst",
+    "eigene": [
+      {
+        "name": "tokenwear_stile",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "stile",
+          "--json"
+        ],
+        "eingabe": {},
+        "aendert": false,
+        "beschreibung": "Liest alle Stile und den Rohling.",
+        "satz": "liest alle Stile und den Rohling"
+      },
+      {
+        "name": "tokenwear_stil",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "stil",
+          "{id}",
+          "--json"
+        ],
+        "eingabe": {
+          "id": "Stilkennung"
+        },
+        "aendert": false,
+        "beschreibung": "Liest Leitidee, Regeln, Tokens und Quellen eines Stils.",
+        "satz": "liest Leitidee, Regeln, Tokens und Quellen eines Stils"
+      },
+      {
+        "name": "tokenwear_bauplan",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "bauplan",
+          "--belegung",
+          "{belegung}",
+          "{--titel:titel}",
+          "{--tokens:tokens}",
+          "--json"
+        ],
+        "eingabe": {
+          "belegung": "Belegung als JSON-Text mit skin, pose und ebenen",
+          "?titel": "Titel des Bauplans",
+          "?tokens": [
+            "CSS statt Markdown",
+            "boolean"
+          ]
+        },
+        "aendert": false,
+        "beschreibung": "Liest DESIGN.md oder tokens.css der Belegung.",
+        "satz": "liest DESIGN.md oder tokens.css der Belegung"
+      },
+      {
+        "name": "tokenwear_garnituren",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "garnituren",
+          "--json"
+        ],
+        "eingabe": {},
+        "aendert": false,
+        "beschreibung": "Liest die Garnituren, Auswahl und Favoriten.",
+        "satz": "liest die Garnituren, Auswahl und Favoriten"
+      },
+      {
+        "name": "tokenwear_garnitur_sichern",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "garnitur-sichern",
+          "--name",
+          "{name}",
+          "--belegung",
+          "{belegung}",
+          "{--id:id}",
+          "--json"
+        ],
+        "eingabe": {
+          "name": "Name der Garnitur",
+          "belegung": "Belegung als JSON-Text mit skin, pose und ebenen",
+          "?id": "Kennung zum Ändern"
+        },
+        "aendert": true,
+        "beschreibung": "Sichert eine Garnitur.",
+        "satz": "sichert eine Garnitur"
+      },
+      {
+        "name": "tokenwear_garnitur_loeschen",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "garnitur-loeschen",
+          "{id}",
+          "--json"
+        ],
+        "eingabe": {
+          "id": "Garniturkennung"
+        },
+        "aendert": true,
+        "beschreibung": "Legt die Garnitur in den Papierkorb.",
+        "satz": "legt die Garnitur in den Papierkorb"
+      },
+      {
+        "name": "tokenwear_aktiv",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "aktiv",
+          "{id}",
+          "--json"
+        ],
+        "eingabe": {
+          "id": "Garniturkennung"
+        },
+        "aendert": true,
+        "beschreibung": "Wählt die aktive Garnitur.",
+        "satz": "wählt die aktive Garnitur"
+      },
+      {
+        "name": "tokenwear_favorit",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "favorit",
+          "{skin}",
+          "{wahl}",
+          "--json"
+        ],
+        "eingabe": {
+          "skin": "Skin-Kennung",
+          "wahl": "an oder aus"
+        },
+        "aendert": true,
+        "beschreibung": "Setzt oder entfernt einen Favoriten.",
+        "satz": "setzt oder entfernt einen Favoriten"
+      },
+      {
+        "name": "tokenwear_renders",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "renders",
+          "--json"
+        ],
+        "eingabe": {},
+        "aendert": false,
+        "beschreibung": "Liest die Render-Aufträge und den Zustand des Render-Rechners.",
+        "satz": "liest die Render-Aufträge und den Zustand des Render-Rechners"
+      },
+      {
+        "name": "tokenwear_rendern",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "rendern",
+          "--belegung",
+          "{belegung}",
+          "--json"
+        ],
+        "eingabe": {
+          "belegung": "Belegung als JSON-Text mit skin, pose und ebenen"
+        },
+        "aendert": true,
+        "beschreibung": "Beauftragt den Render-Rechner für eine Belegung.",
+        "satz": "beauftragt den Render-Rechner für eine Belegung",
+        "stufe": "fragt"
+      },
+      {
+        "name": "tokenwear_render_abbrechen",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "render-abbrechen",
+          "{id}",
+          "--json"
+        ],
+        "eingabe": {
+          "id": "Auftragskennung"
+        },
+        "aendert": true,
+        "beschreibung": "Bricht einen Render-Auftrag ab.",
+        "satz": "bricht einen Render-Auftrag ab"
+      },
+      {
+        "name": "tokenwear_version",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "version",
+          "--json"
+        ],
+        "eingabe": {},
+        "aendert": false,
+        "beschreibung": "Liest die Fassung und die neueste Version in der Quelle.",
+        "satz": "liest die Fassung und die neueste Version in der Quelle"
+      },
+      {
+        "name": "tokenwear_aktualisieren",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "aktualisieren",
+          "{--probe:probe}",
+          "--json"
+        ],
+        "eingabe": {
+          "?probe": [
+            "Nur prüfen",
+            "boolean"
+          ]
+        },
+        "aendert": true,
+        "beschreibung": "Prüft und aktualisiert die Nutzer-App.",
+        "satz": "prüft und aktualisiert die Nutzer-App",
+        "stufe": "fragt"
+      },
+      {
+        "name": "tokenwear_einrichten",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "einrichten",
+          "--json"
+        ],
+        "eingabe": {},
+        "aendert": true,
+        "beschreibung": "Legt die Einstellungen aus der Vorlage an.",
+        "satz": "legt die Einstellungen aus der Vorlage an"
+      },
+      {
+        "name": "tokenwear_hilfe",
+        "befehl": [
+          "node",
+          "werkzeuge/tokenwear.mjs",
+          "hilfe",
+          "--json"
+        ],
+        "eingabe": {},
+        "aendert": false,
+        "beschreibung": "Liest die Befehlsübersicht.",
+        "satz": "liest die Befehlsübersicht"
+      }
+    ],
+    "ohne": [],
+    "keinWerkzeug": [
+      {
+        "weg": "* /api/app/tokenwear/*",
+        "grund": "Oberfläche der App. Agenten nutzen die Befehle tokenwear_… für dieselben Aktionen."
+      },
+      {
+        "befehl": "werkzeuge/version.mjs",
+        "grund": "Entwickler stellen hier eine freigegebene Version aus dem Arbeitsordner bereit."
+      },
+      {
+        "befehl": "werkzeuge/mac-paket.mjs",
+        "grund": "Entwickler bauen das Mac-Paket; version.mjs bereitstellen ruft es selbst auf."
+      },
+      {
+        "befehl": "app/dev.mjs",
+        "grund": "Entwickler bauen die Dev-App mit eigenen Probedaten."
+      },
+      {
+        "befehl": "werkzeuge/engine-mcp.mjs",
+        "grund": "Der MCP-Server selbst: Agenten starten ihn über .mcp.json und rufen darüber die Werkzeuge."
+      }
+    ]
+  },
+  "bereiche": [
+    {
+      "id": "welten",
+      "name": "Stilwelten",
+      "symbol": "grid-2x2",
+      "taste": 1
+    },
+    {
+      "id": "tokenwear",
+      "name": "{name}",
+      "symbol": "user",
+      "taste": 2
+    }
+  ],
+  "app": {
+    "datenordner": "Tokenwear"
+  },
+  "paket": {
+    "kennung": "io.github.kaiser-hadi.tokenwear",
+    "ohne": [
+      ".box",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "INDEX.md"
+    ]
+  },
+  "aktualisierung": {
+    "schluessel": "MCowBQYDK2VwAyEA0LCgCLv+beTaJXLZu1/fJn4NYncH24xIACqhYczeAFI=",
+    "fingerabdruck": "73bd9310cdcea1e5",
+    "manifest": "tokenwear.json",
+    "github": "hadi-yousef/tokenwear",
+    "quelle": "https://github.com/hadi-yousef/tokenwear/releases/latest/download/",
+    "_hinweis": "schluessel = öffentlicher Release-Schlüssel (Ed25519, SPKI-DER, Base64), fingerabdruck nur zum Nachlesen (die App rechnet ihn selbst aus dem Schlüssel). quelle ist die Vorgabe der installierten App, wenn die Einstellungen keine nennen; github ist das Repo für werkzeuge/version.mjs bereitstellen --github."
+  }
+}

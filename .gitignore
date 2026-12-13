@@ -1,0 +1,28 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+# nur oben im Projekt: tiefer liegen Ordner wie three/build/ mit echtem Code
+/build/
+/dist/
+.build/
+*.log
+.env
+.env.*
+/.box/*
+!/.box/box.json
+/.claude/settings.local.json
+# Engine-Vorlage: Erzeugtes und Ordner der Nutzerdaten (nicht im Git)
+ausgabe/
+app/.build/
+app/build/
+app/build.log
+/lager/
+/assets/
+/lernen/
+# Schlüssel nie ins Git
+*.pem
+*.key

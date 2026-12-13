@@ -1,0 +1,34 @@
+{
+  "_hinweis": "Mit node werkzeuge/tokenwear.mjs einrichten anlegen. Wirksam sind daten, export, render, uebernahme und aktualisierung; die Beispiele dienen zum Abschreiben. export: Ordner für „DESIGN.md exportieren“. uebernahme: früherer Datenordner, aus dem der erste Start einmal die Garnituren kopiert. aktualisierung.autor: Name und Adresse für Commits beim Veröffentlichen (Form „Name <adresse>“).",
+  "daten": "~/Library/Application Support/Tokenwear",
+  "export": "~/Downloads",
+  "render": null,
+  "uebernahme": null,
+  "aktualisierung": {
+    "quelle": null,
+    "node": null,
+    "shasums": null,
+    "github": null,
+    "autor": null
+  },
+  "render_beispiele": [
+    {
+      "art": "ersatz",
+      "sekunden": 3
+    },
+    {
+      "art": "befehl",
+      "name": "Werkstatt",
+      "befehl": [
+        "beispiel-renderer",
+        "{auftrag}"
+      ],
+      "frist": 900
+    }
+  ],
+  "aktualisierung_beispiel": {
+    "quelle": "~/Beispiel/Versionen",
+    "node": "~/Beispiel/node-vX-darwin-arm64.tar.gz",
+    "shasums": "~/Beispiel/SHASUMS256.txt"
+  }
+}

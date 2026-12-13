@@ -1,0 +1,7 @@
+/* Rahmen der Bereiche im Fenster: Stilwelten und Tokenwear bringen eigene Kopf- und Fußleisten
+   mit; die Leisten der Hülle bleiben darum aus, und die Mitte füllt das ganze Fenster. Die Bereiche selbst laufen je in
+   einem eigenen Shadow DOM (public/tokenwear/kern.js), damit die Stylesheets der Hülle und die des Bereichs sich nicht mischen. */
+#top, #seiten { display: none; }
+#mitte { border-bottom: 0; }
+#mmitte { background: transparent; }
+.sp-host { display: block; flex: 1; min-height: 0; height: 100%; }

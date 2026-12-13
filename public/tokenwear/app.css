@@ -1,0 +1,51 @@
+/* Was die App zum gewählten Entwurf dazubringt, in beiden Bereichen zuletzt geladen:
+   Platz für die Fensterknöpfe, Marke „Dev“, Einstellungen, echte Renderliste und echter Fortschritt (gemessene Zeit statt Schritten). */
+
+/* Fensterknöpfe: in der App sitzen die echten links oben in der Kopfleiste (app/Sources/Engine/main.swift, kopfHoehe 52 px);
+   in Bildern der Hülle (--vorschau) zeigt die Seite gemalte Knöpfe an derselben Stelle, wie die Engine (engine.css, .ampel). */
+.ampel { display: none; gap: 8px; margin-right: 6px; }
+.ampel i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.ampel i:nth-child(1) { background: #ff5f57; } .ampel i:nth-child(2) { background: #febc2e; } .ampel i:nth-child(3) { background: #28c840; }
+:host(.in-app) .kopf { padding-left: 84px; }
+:host(.vorschau) .kopf { padding-left: 14px; }
+:host(.vorschau) .ampel { display: flex; }
+
+/* Marke „Dev“: die Fassung aus dem Arbeitsordner */
+.dev-marke { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; margin-left: -6px; border-radius: 5px; font: 600 11px/1 var(--sys); letter-spacing: .02em; color: var(--orange); background: color-mix(in oklab, var(--orange) 14%, transparent); }
+.dev-marke[hidden] { display: none; }
+
+/* Einstellungen: Zahnrad in der Kopfleiste, Blatt wie die übrigen Blätter */
+.knopf.einst { width: 28px; padding: 0; justify-content: center; background: transparent; color: var(--ink2); }
+.knopf.einst:hover { background: var(--f2); color: var(--ink); }
+.knopf.einst svg { width: 17px; height: 17px; }
+.einst-tabelle { display: grid; grid-template-columns: auto 1fr; gap: 7px 16px; margin: 0 0 16px; }
+.einst-tabelle dt { color: var(--ink2); }
+.einst-tabelle dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.blatt .klein { font-size: 12px; color: var(--ink2); margin: -6px 0 14px; }
+.blatt .gefahr { background: color-mix(in oklab, var(--rot) 14%, var(--f3)); color: var(--rot); }
+
+/* Render-Rechner in der Kopfleiste: grün bereit, orange arbeitet, grau ohne Rechner */
+.pc.aus i { background: var(--ink3); }
+
+/* Renderliste mit echten Aufträgen */
+.zeile .status.warte svg, .zeile .status.laeuft svg { color: var(--orange); }
+.zeile .status.fehler, .zeile .status.fehler svg { color: var(--rot); }
+.zeile .status.abgebrochen svg { color: var(--ink3); }
+.renderliste .leer { color: var(--ink2); padding: 4px 2px 0; }
+
+/* Fortschritt ohne erfundene Schritte: unbestimmter Balken und die gemessene Zeit */
+.balken.unbestimmt i { width: 32%; animation: sp-lauf 1.4s ease-in-out infinite; }
+@keyframes sp-lauf { from { transform: translateX(-110%); } to { transform: translateX(320%); } }
+@media (prefers-reduced-motion: reduce) { .balken.unbestimmt i { animation: none; width: 100%; opacity: .45; } }
+
+/* Alle Garnituren: Zeile mit Papierkorb-Knopf */
+.blatt .liste .g-zeile { display: flex; gap: 6px; align-items: center; }
+.blatt .liste .g-zeile .garnitur { flex: 1; }
+.blatt .liste .g-weg { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: var(--ink3); flex: none; }
+.blatt .liste .g-weg:hover { background: var(--f3); color: var(--rot); }
+.blatt .liste .g-weg svg { width: 16px; height: 16px; }
+
+/* ): Die Nutzer-App zeigt weder Pose noch Renderliste, Render-Rechner, Hinweis auf fehlende Bilder oder die Fehlkarte. */
+.app:not(.fassung-dev) :is(.renderliste, .pc, .stile, .mixhinweis, .fehlkarte) { display: none !important; }
+/* Beim Überfahren mit der Maus rüstet ein Klick auf die Kachel aus; Ausrüsten und Verwerfen gibt es für Anproben über Tastatur und Handy */
+.app.probiert.maus-probe .ausrueste { display: none; }
