@@ -1,10 +1,40 @@
 # Tokenwear
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/bilder/stilwelten-dunkel.webp">
+  <img alt="Tokenwear start page: the blank base figure and the styles as cards, each card drawn from the tokens of its style" src="docs/bilder/stilwelten-hell.webp">
+</picture>
+
 Tokenwear shows design directions as outfits of one figure. Each style is a skin: Neo-Brutalism, Memphis, Aqua / Y2K, Swiss / Bauhaus, Flat Design, Material, Bento, Skeuomorphism, Neumorphism, Claymorphism, Glassmorphism and Liquid Glass, plus the blank base figure. Eight accessories stand for the layers of a design system: paint (colour), print (type), glasses (shape), jacket (surface), shoes (depth), tool (components), backpack (grid) and trail (motion). An accessory from another style replaces exactly the tokens of its layer, so you can mix styles one layer at a time.
 
 For every style and every mix Tokenwear gives you a blueprint: `DESIGN.md`, `tokens.css`, checked sources and a live preview of a website, a desktop program and a phone app in that style. Saved mixes are called outfits.
 
 Tokenwear is an app for Mac and Windows. It runs locally, needs no account and sends nothing to a server. The user interface is in German.
+
+## Screenshots
+
+**The figure.** Pick a skin, then swap single accessories for those of other styles. Every accessory changes one layer of the design system.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/bilder/figur-dunkel.webp">
+  <img alt="The figure in one style, with saved outfits and the eight accessories on the left" src="docs/bilder/figur-hell.webp">
+</picture>
+
+**Live preview.** A website, a desktop program and a phone app in the style you are wearing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/bilder/vorschau-dunkel.webp">
+  <img alt="Live preview of a website, a desktop program and a phone app in the chosen style" src="docs/bilder/vorschau-hell.webp">
+</picture>
+
+**Blueprint.** A design sheet, `DESIGN.md`, sources and code for every style and every mix, ready to export.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/bilder/bauplan-dunkel.webp">
+  <img alt="Blueprint panel with the design sheet of the chosen style: colours, type and a sample" src="docs/bilder/bauplan-hell.webp">
+</picture>
+
+The screenshots follow your light or dark mode.
 
 ## Install on Mac
 
