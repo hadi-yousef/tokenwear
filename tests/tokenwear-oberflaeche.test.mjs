@@ -1,7 +1,7 @@
 // Bedienprobe der Oberfläche: Stilwelten und Tokenwear in Chrome ohne Fenster gegen einen abgeschirmten Probe-Server mit eigenen Einstellungen
 // (Ersatz-Renderer, Daten und Exporte im Zwischenordner). Geklickt wird wie mit der Maus (Input.dispatchMouseEvent auf die
 // Mitte des Knopfs, also nur, wenn nichts darüber liegt); die Knöpfe liegen im Shadow DOM der Bereiche (public/tokenwear/kern.js).
-// Geprüft: Startseite mit 29 Welten und Filter, Welt öffnet die Figur mit ihrem Skin, Garnitur sichern und neu anlegen (auf dem Server),
+// Geprüft: Startseite mit 79 Welten und Filter, Welt öffnet die Figur mit ihrem Skin, Garnitur sichern und neu anlegen (auf dem Server),
 // Favorit, fehlende Pose rendern bis „fertig“ mit neuem Bild auf der Bühne, gemischtes Bild aus dem Katalog, DESIGN.md exportieren,
 // Einstellungen, ohne Render-Rechner der Hinweis mit Weg in die Einstellungen; hell und dunkel ohne Fehler in der Seite.
 import { test } from 'node:test';
@@ -209,10 +209,10 @@ test('Tokenwear in Chrome: Stilwelten, Garnituren, Favorit, Rendern, Export und 
       });
       await sende('Page.navigate', { url: `${basis}/app/?bereich=welten` });
       await bis(`window.engineBereit && ${R('.welt')}`, `${schema}: Stilwelten geladen`);
-      // 1 · Startseite: 29 Welten, Filter „Laut“ zeigt 9, „Alle“ wieder 29
-      assert.equal(await js(`document.querySelector('.sp-host').shadowRoot.querySelectorAll('.welt').length`), 29);
+      // 1 · Startseite: 79 Welten, Filter „Laut“ zeigt 20, „Alle“ wieder 79
+      assert.equal(await js(`document.querySelector('.sp-host').shadowRoot.querySelectorAll('.welt').length`), 79);
       await klick('[data-familie="laut"]', 'Filter Laut');
-      assert.equal(await js(`document.querySelector('.sp-host').shadowRoot.querySelectorAll('.welt:not([hidden])').length`), 9, 'Filter Laut');
+      assert.equal(await js(`document.querySelector('.sp-host').shadowRoot.querySelectorAll('.welt:not([hidden])').length`), 20, 'Filter Laut');
       await klick('[data-familie="alle"]', 'Filter Alle');
       await klick('.welt[data-id="swiss"] .oeffnen', 'Welt Swiss');
       await bis(`document.body.dataset.bereich === 'tokenwear' && ${R('#welttitel')}?.textContent === 'Swiss / Bauhaus'`, `${schema}: Figur mit Swiss`);

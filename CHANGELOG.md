@@ -2,6 +2,14 @@
 
 All notable changes to Tokenwear. Versions follow `engine.json` → `version`.
 
+## 0.10.0 – Fifty more styles
+
+- Fifty more styles across all eight design layers, with verified sources, stage decorations and figure images in three poses (De Stijl, Wiener Secession, Dada Collage, Psychedelic Poster, Ukiyo-e, Arts & Crafts, Futurism, Surrealism, Op Art, Stained Glass, 1-Bit Dither, Teletext, Amber CRT, Workbench, NeXTSTEP, Metro, Frutiger Aero, Vaporwave, Synthwave, E-Ink Paper, Functionalism, Cassette Futurism, Aerospace Manual, Solarpunk, Dieselpunk, Googie, Wayfinding, Oscilloscope, Y2K Chrome, Brutalist Concrete, Letterpress, Halftone Manga, Papercraft, Linocut, Punk Zine, Chalkboard, Botanical Archive, Topographic Map, Guilloche, Screenprint, Terrazzo, Blue Porcelain, Dichroic Acrylic, Iridescent Holo, Frosted Ice, Neon Noir, Dark Craft, Modular Synth, Wabi-Sabi, High Contrast). Tokenwear now has 78 styles plus the blank figure.
+- The filter "New" shows only these 50 styles.
+- Start page: figure images load lazily (`loading="lazy"`).
+- Windows test script (`windows/probe.ps1`): tolerate a briefly locked update helper log while waiting for an in-app update to finish.
+- README: new screenshots.
+
 ## 0.9.0 – Eight more styles
 
 - Eight more styles across all eight design layers, with verified sources, stage decorations and figure images in three poses: Art Nouveau, Constructivism, Pop Art, Mid-Century Modern, Blueprint, Risograph, Steampunk and Grunge. Tokenwear now has 28 styles plus the blank figure.

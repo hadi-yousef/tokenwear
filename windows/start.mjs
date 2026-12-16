@@ -12,6 +12,6 @@ if (!process.env.ENGINE_DATEN) {
   process.env.ENGINE_DATEN = join(process.env.APPDATA, ordner);
 }
 mkdirSync(process.env.ENGINE_DATEN, { recursive: true });
-// Der Ersatz-Schlüsselbund (ENGINE_SCHLUESSEL_ORDNER) ist eine Klartext-Datei nur für Prüfungen: in der App nie
+// Der Ersatz-Schlüsselbund (ENGINE_SCHLUESSEL_ORDNER) ist eine offene Textdatei nur für Prüfungen: in der App nie
 delete process.env.ENGINE_SCHLUESSEL_ORDNER;
 await import('../server.mjs');

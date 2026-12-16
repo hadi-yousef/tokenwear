@@ -165,7 +165,7 @@ final class Hülle: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUID
             let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent(datenordner ?? name)
             try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true); env["ENGINE_DATEN"] = d.path
         }
-        if eingebaut { env.removeValue(forKey: "ENGINE_SCHLUESSEL_ORDNER"); env.removeValue(forKey: "NODE_OPTIONS") }   // Klartext-Ersatz nur für Prüfungen; fremde Node-Optionen nicht erben
+        if eingebaut { env.removeValue(forKey: "ENGINE_SCHLUESSEL_ORDNER"); env.removeValue(forKey: "NODE_OPTIONS") }   // Offener Datei-Ersatz nur für Prüfungen; fremde Node-Optionen nicht erben
         // Fenster-Schlüssel über die Standardeingabe. Die Umgebung sagt nur, dass dort einer kommt.
         let leitung = Pipe()
         if !fensterSchluessel.isEmpty { p.standardInput = leitung; env["ENGINE_FENSTER_LEITUNG"] = "1" }

@@ -88,7 +88,7 @@ async function bauen(ctx0) {
           <div>${spur}</div>
         </div>
         <div class="boden"></div>
-        <img class="figur" alt="" decoding="async">
+        <img class="figur" alt="" loading="lazy" decoding="async">
         <div class="schild"><div class="ueber"><span class="farbe"></span><span class="ueber-text"></span></div><h3></h3><p></p></div>
       </div></div>
       <a class="oeffnen" href="?bereich=tokenwear&amp;skin=${encodeURIComponent(s.id)}"><span class="sr"></span></a>

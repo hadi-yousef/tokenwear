@@ -29,7 +29,7 @@ test('Einstellungen, Rechte und Einrichten ohne Überschreiben', t => {
 
 test('Katalog, Bauplan, CSS und Rückgabecodes der Befehlszeile', t => {
   const w = probe(t), wert = belegung(katalog, 'flat');
-  assert.equal(katalog.TOKENWEAR.skins.length, 29);
+  assert.equal(katalog.TOKENWEAR.skins.length, 79);
   assert.equal(katalog.STILE.ebenen.length, 8);
   assert.ok(bilder(w.e).find(x => x.id === 'flat').figur.endsWith('/flat.webp'));
   assert.equal(JSON.parse(w.cli('bauplan', '--belegung', JSON.stringify(wert)).stdout).text, markdown(katalog, wert));

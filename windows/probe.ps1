@@ -152,8 +152,8 @@ try {
     $laeuft = Warte { (Version) -eq $namen.version } 60000
     $cli = & (Join-Path $dir 'node\node.exe') (Join-Path $dir 'app\werkzeuge\tokenwear.mjs') aktualisieren --json 2>&1 | Out-String
     $helferLog = Join-Path $cache 'aktualisierung\letzte.log'
-    $fertig = Warte { (Test-Path -LiteralPath $helferLog) -and (Select-String -LiteralPath $helferLog -Pattern 'fertig:|Fehler|laeuft noch|liess sich nicht' -Quiet) } 90000
-    $helfer = if (Test-Path -LiteralPath $helferLog) { (Get-Content -LiteralPath $helferLog -Raw).Trim() } else { 'kein Protokoll' }
+    $fertig = Warte { try { (Test-Path -LiteralPath $helferLog) -and (Select-String -LiteralPath $helferLog -Pattern 'fertig:|Fehler|laeuft noch|liess sich nicht' -Quiet) } catch { $false } } 90000
+    $helfer = if (Test-Path -LiteralPath $helferLog) { try { (Get-Content -LiteralPath $helferLog -Raw).Trim() } catch { 'gesperrt' } } else { 'kein Protokoll' }
     $neuVer = try { (Get-Content -LiteralPath (Join-Path $dir 'app\engine.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version } catch { '' }
     $vorige = Join-Path $cache "vorige\$Ordner $($namen.version)"
     $voriges = Test-Path -LiteralPath (Join-Path $vorige "$Ordner.exe")
