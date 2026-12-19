@@ -100,8 +100,10 @@ try {
   $ergebnis.probe_ms = $u.ElapsedMilliseconds
   $pr = if (Test-Path -LiteralPath $pj) { Get-Content -LiteralPath $pj -Raw -Encoding UTF8 | ConvertFrom-Json } else { $null }
   $ergebnis.probe = $pr
-  $gut = $p.ExitCode -eq 0 -and $pr -and $pr.ok -and $pr.seite -eq 'geladen'
-  Notiz 'starten' $gut "Code $($p.ExitCode), $($u.ElapsedMilliseconds) ms, $(if ($pr) { "Server $($pr.server_ms) ms, WebView2 $($pr.webview2), Seite $($pr.seite), Fehler '$($pr.fehler)'" } else { 'kein Ergebnis' })"
+  $seite = if ($pr -and $pr.PSObject.Properties['seite']) { $pr.seite } else { '' }
+  $prFehler = if ($pr -and $pr.PSObject.Properties['fehler']) { $pr.fehler } else { '' }
+  $gut = $p.ExitCode -eq 0 -and $pr -and $pr.ok -and $seite -eq 'geladen'
+  Notiz 'starten' $gut "Code $($p.ExitCode), $($u.ElapsedMilliseconds) ms, $(if ($pr) { "Server $($pr.server_ms) ms, WebView2 $($pr.webview2), Seite $seite, Fehler '$prFehler'" } else { 'kein Ergebnis' })"
   if ($pr -and $pr.PSObject.Properties['pruefung']) {
     $q = $pr.pruefung | ConvertFrom-Json
     Notiz 'oberflaeche' ($q.name -eq $namen.name -and $q.bereiche -and $q.knoepfe -ge 3) "Name $($q.name), Bereiche $($q.bereiche), Knoepfe $($q.knoepfe)"

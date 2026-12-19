@@ -2,6 +2,13 @@
 
 All notable changes to Tokenwear. Versions follow `engine.json` → `version`.
 
+## 0.11.0 – Fifty more styles
+
+- 50 more styles across all eight design layers, with verified sources, stage decorations and figure images in three poses (Suprematism, Analytical Cubism, Fauvism, Woodcut Expressionism, Vorticism, Minimalist Art, Color Field, Plakatstil, Rococo Salon, Chiaroscuro Baroque, Cyanotype, Paper Marbling, Copperplate Engraving, Chromolithography, Pochoir Stencil, Sumi-e Ink Wash, Celestial Atlas, Geological Strata, Gilt Bookbinding, Chrome Airbrush, Vacuum Fluorescent, Nixie Tube, Vector CRT, Punched Card, Segment LCD, ANSI BBS, Split-Flap Board, Microfiche Reader, Radar PPI Scope, Thermal Receipt, Azulejo Tilework, Kintsugi Lacquer, Wood Marquetry, Enamel Sign, Cork Pinboard, Cross-Stitch, Metabolist Capsule, Streamline Moderne, High-Tech Structural, Deconstructivism, Fresnel Lens, Venetian Millefiori, Vaseline Glass, Silica Aerogel, Cobalt Glass, Bioluminescence, Anaglyph Stereo, False-Color Infrared, Polar Aurora, Volcanic Obsidian). Tokenwear now has 128 styles plus the blank figure.
+- The filter "New" shows only these 50 styles.
+- Windows test script (`windows/probe.ps1`): guard `$pr.seite` under strict mode when `/probe` exits before loading the page.
+- README: new screenshots, including the wall of all 128 styles and the blank figure.
+
 ## 0.10.0 – Fifty more styles
 
 - Fifty more styles across all eight design layers, with verified sources, stage decorations and figure images in three poses (De Stijl, Wiener Secession, Dada Collage, Psychedelic Poster, Ukiyo-e, Arts & Crafts, Futurism, Surrealism, Op Art, Stained Glass, 1-Bit Dither, Teletext, Amber CRT, Workbench, NeXTSTEP, Metro, Frutiger Aero, Vaporwave, Synthwave, E-Ink Paper, Functionalism, Cassette Futurism, Aerospace Manual, Solarpunk, Dieselpunk, Googie, Wayfinding, Oscilloscope, Y2K Chrome, Brutalist Concrete, Letterpress, Halftone Manga, Papercraft, Linocut, Punk Zine, Chalkboard, Botanical Archive, Topographic Map, Guilloche, Screenprint, Terrazzo, Blue Porcelain, Dichroic Acrylic, Iridescent Holo, Frosted Ice, Neon Noir, Dark Craft, Modular Synth, Wabi-Sabi, High Contrast). Tokenwear now has 78 styles plus the blank figure.

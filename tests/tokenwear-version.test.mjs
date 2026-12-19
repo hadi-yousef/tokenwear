@@ -162,14 +162,17 @@ test('Signiertes Paket mit neuem Namen: Zielkonflikt, Probe und echter Tausch', 
 
 test('Ersetzen echt: Helfer beendet nur die Prozesse der alten App, legt sie zur Seite, legt die neue hin und öffnet sie', { skip: !mac && 'braucht macOS' }, async (t) => {
   probe(t);
-  const { mkdtempSync, rmSync, copyFileSync } = await import('node:fs');
+  const { mkdtempSync, rmSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
   const { spawn } = await import('node:child_process');
   const tmp = mkdtempSync(join(tmpdir(), 'tokenwear-ersetzen-'));
   t.after(() => rmSync(tmp, { recursive: true, force: true }));
   const alt = app(join(tmp, 'Programme'), 'Probe', 'probe.tokenwear', '1.0.0'), neu = app(join(tmp, 'neu'), 'Probe', 'probe.tokenwear', '2.0.0');
   // „laufende App“: ein Programm im Paket der alten Fassung, dazu ein fremdes Programm, das bleiben muss
-  copyFileSync('/bin/sleep', join(alt, 'Contents', 'MacOS', 'schlaf')); chmodSync(join(alt, 'Contents', 'MacOS', 'schlaf'), 0o755);
+  // Ein eigenes kleines Programm statt einer Kopie von /bin/sleep: Die Kopie trägt Apples Signatur an fremdem Ort, macOS beendet sie
+  // (Code Signature Invalid) und zeigt bei jedem Lauf die Warnung „schlaf is damaged“.
+  writeFileSync(join(tmp, 'schlaf.c'), '#include <stdlib.h>\n#include <unistd.h>\nint main(int n, char **a) { sleep(n > 1 ? atoi(a[1]) : 60); return 0; }\n');
+  if (spawnSync('cc', [join(tmp, 'schlaf.c'), '-o', join(alt, 'Contents', 'MacOS', 'schlaf')]).status !== 0) { t.skip('kein C-Übersetzer (cc) für das Probe-Programm'); return; }
   // Die 60 s halten beide Probe-Prozesse deutlich länger am Leben als die Beobachtung des Ersetzens.
   const laeuft = spawn(join(alt, 'Contents', 'MacOS', 'schlaf'), ['60'], { stdio: 'ignore' }), fremd = spawn('/bin/sleep', ['60'], { stdio: 'ignore' });
   t.after(() => { try { process.kill(fremd.pid); } catch { /* schon weg */ } try { process.kill(laeuft.pid); } catch { /* schon weg */ } });
