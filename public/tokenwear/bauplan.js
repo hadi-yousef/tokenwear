@@ -48,14 +48,22 @@ export function mixZeile(k, b) {
   return ['Grundstil ' + skinVon(k, b.skin).name, ...mischEbenen(k, b).map((e) => e.name + ' aus ' + skinVon(k, quelle(b, e)).name)].join(' · ');
 }
 
+// Tokens an ein Element hängen. Manche Stile haben vier Ecken („8px 28px 8px 28px“); in min() und calc() wäre das ungültig und die Ecke 0,
+// dafür steht --w-radius-einzel mit der ersten Ecke. Nur für die Anzeige, in tokens.css kommt es nicht vor.
+export function anhaengen(el, tokens) {
+  for (const [n, w] of Object.entries(tokens)) el.style.setProperty(n, w);
+  const ecken = String(tokens['--w-radius'] ?? '').trim().split(/\s+/);
+  if (ecken.length > 1) el.style.setProperty('--w-radius-einzel', ecken[0]); else el.style.removeProperty('--w-radius-einzel');
+}
+
 export function abschnitte(k, b) {
   const { ebenen, stile } = k.STILE, basis = skinVon(k, b.skin).name;
   return [
     { titel: 'Leitidee', id: b.skin, text: stile[b.skin].leitidee },
     ...ebenen.map((e) => {
-      const id = quelle(b, e), stil = stile[id];
+      const id = quelle(b, e), stil = stile[id], gemischt = !!b.ebenen?.[e.id] && b.ebenen[e.id] !== b.skin;
       return {
-        titel: e.name + ' · ' + (b.ebenen?.[e.id] ? 'aus ' + skinVon(k, id).name : 'vom Skin') + ' (' + e.teil + ')',
+        titel: e.name + ' · ' + (gemischt ? 'aus ' + skinVon(k, id).name : 'vom Skin') + ' (' + e.teil + ')',
         id, text: stil.regeln[e.id], tabelle: e.vars.map((v) => [v, stil.tokens[v]]),
         ersetzt: id === b.skin ? '' : 'Ersetzt ' + ERSETZT[e.id] + ' von ' + basis + '.',
       };

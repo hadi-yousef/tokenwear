@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, generateKeyPairSync } from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:https';
 import { createServer as httpServer } from 'node:http';
 import { join } from 'node:path';
@@ -86,6 +86,15 @@ test('Gültiges Update: Release-Signatur, Fingerabdruck, SHA-256, Kennung, Versi
   for (const x of [`Release-Signatur gültig (Schlüssel ${k.fingerabdruck})`, 'SHA-256', `Kennung ${kennung}`, 'Code-Signatur gültig'])
     assert.ok(r.text.some((z) => z.startsWith('✓') && z.includes(x)), `${x} fehlt:\n${r.text.join('\n')}`);
   assert.ok(existsSync(w.laufend), 'laufende App bleibt');
+});
+
+test('Liegt unter „vorige“ schon eine Fassung mit derselben Nummer: vorher abgelehnt statt still im Hintergrund gescheitert', { skip: ohneMac }, async (t) => {
+  const k = schluessel(), w = welt(t, { oeffentlich: k.oeffentlich });
+  w.manifestLegen(manifestSignieren(w.bauen().manifest, k.privat));
+  mkdirSync(join(w.daten, 'aktualisierung', 'vorige', `${engine.name} ${engine.version}.app`), { recursive: true });
+  const r = await w.aktualisieren();
+  assert.equal(r.ok, false); assert.match(r.fehler, /Sicherungsziel schon belegt: .*vorige/);
+  assert.deepEqual(readdirSync(join(w.daten, 'aktualisierung')), ['vorige'], 'das geladene Paket ist wieder weg');
 });
 
 test('Paket verändert: abgelehnt (SHA-256), auch bei gleicher Größe', { skip: ohneMac }, async (t) => {

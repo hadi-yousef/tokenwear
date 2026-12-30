@@ -14,7 +14,7 @@
 .garnitur .mini img,.mini2 img { max-width:none }
 .ebenenprobe { color:var(--w-text);background:var(--w-grund);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;color-scheme:light }
 .palette { display:flex;gap:2px;align-items:center;width:100% }
-.palette i { flex:1;height:24px;border-radius:min(8px,var(--w-radius));border:var(--w-kante) solid var(--w-kantenfarbe) }
+.palette i { flex:1;height:24px;border-radius:min(8px,var(--w-radius-einzel,var(--w-radius)));border:var(--w-kante) solid var(--w-kantenfarbe) }
 .probe-farbe .palette { width:82% }
 .probe-farbe .palette i { height:40px }
 .probe-schrift b,.schriftmuster strong { font-family:var(--w-font);font-weight:var(--w-titel-gewicht);letter-spacing:var(--w-titel-sperrung);text-shadow:var(--w-text-schatten) }

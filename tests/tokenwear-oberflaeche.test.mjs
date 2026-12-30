@@ -15,7 +15,7 @@ import { probeUmgebung } from '../werkzeuge/check-erweiterungen.mjs';
 import { projektKopie } from './projekt-kopie.mjs';
 import { freierPort } from './freier-port.mjs';
 import { chromeBeenden, ordnerWeg, probenServerStarten } from './server-ende.mjs';
-import { SCHLUESSEL, fensterSkript } from './fenster-kopf.mjs';
+import { SCHLUESSEL, fenster, fensterSkript } from './fenster-kopf.mjs';
 import { cdpWert } from './cdp-wert.mjs';
 
 const wurzel = join(import.meta.dirname, '..'), programm = chrome();
@@ -290,6 +290,54 @@ test('Tokenwear in Chrome: Stilwelten, Garnituren, Favorit, Rendern, Export und 
       }
       assert.deepEqual(fehler, [], `${schema}: keine Fehler in der Seite`);
     }
+
+    // Ein zweites Fenster (oder ein Agent über die Schnittstelle) löscht die offene Garnitur: nichts stürzt ab, nichts geht still verloren
+    await lauf.test('Offene Garnitur anderswo gelöscht: Sichern scheitert sichtbar, die Änderung bleibt stehen', async () => {
+      const senden = (weg, koerper = {}) => fetch(`${basis}/api/app/tokenwear/${weg}`, { method: 'POST', headers: { ...fenster(basis), 'Content-Type': 'application/json' }, body: JSON.stringify(koerper) });
+      const weg = (await zustand()).garnituren[1];
+      assert.equal((await senden('aktiv', { id: weg.id })).status, 200);
+      await sende('Page.navigate', { url: `${basis}/app/?bereich=tokenwear&garnitur=${weg.id}` });
+      await bis(`window.engineBereit && ${R('#garnituren .garnitur')}`, 'Garnitur offen');
+      await taste('1', 'Digit1'); await klick('.kachel[data-wert="cyberpunk"]', 'Cyberpunk'); await taste('Escape');
+      await bis(`${R('#welttitel')}.textContent === 'Cyberpunk'`, 'Belegung geändert');
+      assert.equal((await senden(`garnitur/${weg.id}/loeschen`)).status, 200);
+      await klick('#garnituren .garnitur:not(.an):not(.neu-g)', 'andere Garnitur');
+      await bis(`${R('#b-sichern')}?.checkVisibility()`, 'Frage vor dem Wechsel');
+      await klick('#b-sichern', 'Sichern');
+      await bis(`${R('#meldung')}.classList.contains('an') && /nicht gefunden/i.test(${R('#meldung')}.textContent)`, 'Meldung, dass es die Garnitur nicht mehr gibt');
+      assert.equal(await js(`${R('#welttitel')}.textContent`), 'Cyberpunk', 'die ungesicherte Belegung steht noch da');
+      await klick('#b-verwerfen', 'Verwerfen');
+      await bis(`!${R('#blatt.an')} && ${R('#welttitel')}.textContent !== 'Cyberpunk'`, 'nach dem Verwerfen die andere Garnitur');
+      const nachher = await zustand();
+      assert.ok(nachher.garnituren.some((x) => x.id === nachher.aktiv && x.id !== weg.id), 'aktiv ist eine Garnitur, die es gibt');
+    });
+    await lauf.test('DESIGN.md heißt nur wie die Garnitur, solange nichts geändert ist', async () => {
+      const g = (await zustand()).garnituren[0], titel = () => js(`${R('#planinhalt h2')}.textContent`);
+      await sende('Page.navigate', { url: `${basis}/app/?bereich=tokenwear&garnitur=${g.id}&ansicht=bauplan&seite=md` });
+      await bis(`window.engineBereit && ${R('#planinhalt h2')}`, 'DESIGN.md');
+      assert.equal(await titel(), g.name);
+      await taste('1', 'Digit1'); await klick('.kachel[data-wert="cyberpunk"]', 'Cyberpunk'); await taste('Escape');
+      await bis(`${R('#planinhalt h2')}.textContent !== ${JSON.stringify(g.name)}`, 'geänderte Belegung heißt nach dem Mix');
+      assert.match(await titel(), /^Grundstil Cyberpunk/);
+    });
+    await lauf.test('Stile mit vier verschiedenen Ecken sind auch in kleinen Teilen rund', async () => {
+      const ecke = (sel) => js(`parseFloat(getComputedStyle(${R(sel)}).borderTopLeftRadius)`);
+      await sende('Page.navigate', { url: `${basis}/app/?bereich=tokenwear&skin=artnouveau&buehne=vorschau&ansicht=bauplan&seite=blatt&blatt=2` });
+      await bis(`window.engineBereit && ${R('.vs-kipp')} && ${R('#planinhalt .db-kipp')}`, 'Art Nouveau');
+      for (const sel of ['.vs-kipp', '.vs-cover', '#planinhalt .db-kipp', '#planinhalt .db-segment']) assert.ok(await ecke(sel) > 0, `${sel} ist rund`);
+      assert.equal(await js(`[...${R('#planinhalt .db')}.style].includes('--w-radius')`), true);
+      await klick('.planreiter [data-seite="code"]', 'Reiter Code');
+      assert.doesNotMatch(await js(`${R('#planinhalt')}.textContent`), /radius-einzel/, 'die Hilfsgröße steht nicht in tokens.css');
+      await sende('Page.navigate', { url: `${basis}/app/?bereich=tokenwear&skin=swiss&buehne=vorschau` });
+      await bis(`window.engineBereit && ${R('.vs-cover')} && ${R('#welttitel')}.textContent === 'Swiss / Bauhaus'`, 'Swiss');
+      assert.equal(await ecke('.vs-cover'), 0, 'eckige Stile bleiben eckig');
+    });
+    await lauf.test('Leder: helle Schrift auch in der Live-Vorschau des Codes', async () => {
+      await sende('Page.navigate', { url: `${basis}/app/?bereich=tokenwear&skin=skeuomorphism&ansicht=bauplan&seite=code` });
+      await bis(`window.engineBereit && ${R('#codeprobe')}?.shadowRoot?.querySelector('.karte')`, 'Live-Vorschau');
+      assert.equal(await js(`getComputedStyle(${R('#codeprobe')}.shadowRoot.querySelector('.karte')).color`), 'rgb(251, 243, 224)');
+      assert.deepEqual(fehler, [], 'keine Fehler in der Seite');
+    });
 
     // Nutzer-Fassung: Posen und Rendern gibt es nur für uns als Entwickler. Zweiter Probe-Server derselben
     // Kopie, der sich als Nutzer-App meldet (TOKENWEAR_FASSUNG=nutzer-probe, werkzeuge/tokenwear/version.mjs), mit eigenen Daten.

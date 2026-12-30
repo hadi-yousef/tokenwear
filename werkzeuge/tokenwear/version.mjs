@@ -6,8 +6,9 @@
 //   Kennung, höhere Version, genau eine App und eine gültige Code-Signatur (codesign --verify --deep --strict, ad hoc genügt).
 //   Ohne Schlüssel (ältere Fassungen): wie bisher SHA-256, Kennung, Version und die Developer ID desselben Teams wie bei der laufenden App.
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, createWriteStream, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { basename, dirname, join, parse } from 'node:path';
+import { pipeline } from 'node:stream/promises';
 import { WURZEL } from '../stand.mjs';
 import { paketNamen } from '../paket-namen.mjs';
 import { engineLesen, pfad, windowsProgramm } from './einstellungen.mjs';
@@ -55,18 +56,47 @@ export function vergleichen(a, b) {
 }
 
 // Abruf über HTTPS. fetch folgt Weiterleitungen (GitHub: 302 auf releases/download/… und weiter zum Speicher); das Ziel muss HTTPS bleiben.
+function netzFehlerText(was, err) {
+  const grund = err?.name === 'TimeoutError' ? 'Zeitlimit überschritten' : (err?.cause?.code || err?.code || err?.message || 'Verbindungsfehler');
+  return `${was}: Verbindung fehlgeschlagen oder abgebrochen (${grund}). Nichts geändert.`;
+}
 async function holen(url, ms, was) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(ms), cache: 'no-store', redirect: 'follow' });
+  let r;
+  try { r = await fetch(url, { signal: AbortSignal.timeout(ms), cache: 'no-store', redirect: 'follow' }); }
+  catch (err) { throw new TokenwearFehler(netzFehlerText(was, err), 'quelle'); }
   if (!r.ok) throw new TokenwearFehler(`${was}: Antwort ${r.status}`, 'quelle');
   if (!istUrl(r.url)) throw new TokenwearFehler(`${was}: Weiterleitung auf eine Adresse ohne HTTPS. Nichts geändert.`, 'quelle');
   return r;
+}
+// Schreibt den Abruf Stück für Stück in die Datei. Kommt erst zurück, wenn sie geschlossen ist: Der Aufrufer löscht danach den Ordner (Windows: offene Dateien sperren ihn).
+export async function herunterladen(url, ziel, maxBytes, ms, was) {
+  const r = await holen(url, ms, was);
+  if (!r.body) throw new TokenwearFehler(netzFehlerText(was, new Error('leere Antwort')), 'quelle');
+  const aus = createWriteStream(ziel), zu = new Promise((ok) => aus.once('close', ok));
+  aus.on('error', () => {});   // auch wer nach dem Abbruch noch meldet, stürzt den Dienst nicht ab; den Fehler selbst wirft pipeline
+  let gelesen = 0;
+  try {
+    await pipeline(r.body, async function* (teile) {
+      for await (const teil of teile) {
+        gelesen += teil.length;
+        if (maxBytes && gelesen > maxBytes) throw new TokenwearFehler(`Größe von ${was} überschreitet die Angabe im Manifest. Nichts geändert.`, 'pruefung');
+        yield teil;
+      }
+    }, aus);
+  } catch (err) {
+    if (err instanceof TokenwearFehler) throw err;
+    if (['open', 'write', 'close'].includes(err?.syscall)) throw new TokenwearFehler(`${was}: Datei ließ sich nicht schreiben (${err.code}). Nichts geändert.`, 'speicher');
+    throw new TokenwearFehler(netzFehlerText(was, err), 'quelle');
+  } finally { await zu; }
 }
 
 async function manifestHolen(quelle, plattform = 'mac') {
   let m;
   const name = manifestName(plattform);
   if (istUrl(quelle)) {
-    const text = await (await holen(new URL(name, ordnerUrl(quelle)), 6000, name)).text();
+    let text;
+    try { text = await (await holen(new URL(name, ordnerUrl(quelle)), 6000, name)).text(); }
+    catch (err) { if (err instanceof TokenwearFehler) throw err; throw new TokenwearFehler(netzFehlerText(name, err), 'quelle'); }
     try { m = JSON.parse(text); } catch { throw new Error(`${name} ist kein gültiges JSON`); }
   } else {
     const ort = pfad(quelle);
@@ -206,7 +236,7 @@ async function aktualisierenWindows(einst, probe, f, s) {
   const ort = mkdtempSync(join(sammlung, 'paket-')), zip = join(ort, datei), neuOrt = join(ort, 'neu');
   let uebergeben = false;
   try {
-    if (istUrl(s.quelle)) writeFileSync(zip, Buffer.from(await (await holen(new URL(datei, ordnerUrl(s.quelle)), 600000, `Paket ${datei}`)).arrayBuffer()));
+    if (istUrl(s.quelle)) await herunterladen(new URL(datei, ordnerUrl(s.quelle)), zip, m.groesse, 600000, `Paket ${datei}`);
     else copyFileSync(join(s.quelle, datei), zip);
     const { neu, pruefen } = windowsPaketPruefen({ zip, manifest: m, kennung: n.kennung, ordner: n.ordner, ort: neuOrt, schluessel });
     const vorige = join(lokal, 'vorige', `${n.ordner} ${s.version}`);
@@ -241,7 +271,7 @@ export async function aktualisieren(einst, { probe = false } = {}, f = fassung()
   const ort = mkdtempSync(join(sammlung, 'paket-')), zip = join(ort, datei), neuOrt = join(ort, 'neu');
   let uebergeben = false;
   try {
-    if (istUrl(s.quelle)) writeFileSync(zip, Buffer.from(await (await holen(new URL(datei, ordnerUrl(s.quelle)), 600000, `Paket ${datei}`)).arrayBuffer()));
+    if (istUrl(s.quelle)) await herunterladen(new URL(datei, ordnerUrl(s.quelle)), zip, m.groesse, 600000, `Paket ${datei}`);
     else copyFileSync(join(s.quelle, datei), zip);
     const kennung = plistWert(join(f.app, 'Contents', 'Info.plist'), 'CFBundleIdentifier');
     const { neu, app, pruefen } = paketPruefen({ zip, manifest: m, kennung, ort: neuOrt, team, schluessel });
@@ -251,6 +281,8 @@ export async function aktualisieren(einst, { probe = false } = {}, f = fassung()
     const qu = quarantaeneEntfernen(neu);   // erst nach allen Prüfungen, nur an der neuen Fassung
     if (!qu.ok) throw new TokenwearFehler(`Quarantäne-Markierung ließ sich nicht entfernen: ${qu.text}. Nichts geändert.`, 'pruefung');
     const vorige = join(einst.daten, 'aktualisierung', 'vorige', `${basename(f.app, '.app')} ${s.version}.app`);
+    if (lstatSync(vorige, { throwIfNoEntry: false }))
+      throw new TokenwearFehler(`Sicherungsziel schon belegt: ${vorige}. Nichts geändert.`, 'pruefung');
     const text = [...pruefen.map((t) => `✓ ${t}`), `${s.name} ${s.version} schließt sich und liegt danach in ${vorige}`, `${basename(ziel, '.app')} ${version} kommt an ${ziel} und startet`];
     if (probe) return { ok: true, probe: true, von: s.version, auf: version, text: ['Probe, es wird nichts ersetzt:', ...text] };
     // Prozesse genau dieser App (Programm im Paket), damit der Helfer nur sie beendet

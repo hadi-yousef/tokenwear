@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { ersetzen } from '../plattform.mjs';
 import { lebt } from './plattform.mjs';
 
 export class TokenwearFehler extends Error {
@@ -12,7 +13,7 @@ export function lesen(datei, anfang) {
 }
 export function schreiben(datei, wert) {
   writeFileSync(datei + '.teil', JSON.stringify(wert, null, 2) + '\n', { mode: 0o600 });
-  renameSync(datei + '.teil', datei);
+  ersetzen(datei + '.teil', datei);
 }
 
 // Kurze Schreibvorgänge nach Ticketnummer ordnen (Lamports Bäckerei-Algorithmus).
@@ -27,7 +28,11 @@ export function gesperrt(daten, aktion) {
       if (id === ich || id.endsWith('.teil')) continue;
       if (!lebt(Number(id.split('-')[0]))) { rmSync(join(ordner, id), { force: true }); continue; }
       try { aus.push({ id, nr: Number(readFileSync(join(ordner, id), 'utf8')) }); }
-      catch (e) { if (e.code !== 'ENOENT') throw e; }
+      catch (e) {
+        if (e.code === 'ENOENT') continue;
+        if (e.code === 'EBUSY' || e.code === 'EPERM' || e.code === 'EACCES') { aus.push({ id, nr: 0 }); continue; }
+        throw e;
+      }
     }
     return aus;
   }

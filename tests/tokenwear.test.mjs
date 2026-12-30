@@ -1,16 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import { probe, wurzel } from './tokenwear-hilfen.mjs';
 import { einrichten, einstellungenLesen } from '../werkzeuge/tokenwear/einstellungen.mjs';
 import { bilder, katalog } from '../werkzeuge/tokenwear/katalog.mjs';
 import { garnituren, sichern, loeschen, aktivSetzen, favorit } from '../werkzeuge/tokenwear/garnituren.mjs';
 import { abbrechen, abarbeiten, anlegen, renders } from '../werkzeuge/tokenwear/renders.mjs';
-import { belegung, bildId, markdown, tokensCss } from '../public/tokenwear/bauplan.js';
+import { abschnitte, belegung, bildId, markdown, tokensCss } from '../public/tokenwear/bauplan.js';
+import { gesperrt } from '../werkzeuge/tokenwear/speicher.mjs';
 
 const cli = promisify(execFile);
 const b = { skin: 'flat', pose: 'apose' };
@@ -110,4 +111,20 @@ test('Bildname: jede Pose außer der Grundstellung hat einen eigenen Namen, auch
     ['flat', 'flat_apose', 'flat_zeigen', 'flat_sitzen']);
   assert.equal(bildId(katalog, belegung(katalog, 'brutalism', { oberflaeche: 'glassmorphism' })), 'mix_brutalism_oberflaeche-glassmorphism');
   assert.equal(bildId(katalog, belegung(katalog, 'brutalism', { oberflaeche: 'glassmorphism' }, 'apose')), 'mix_brutalism_oberflaeche-glassmorphism_apose');
+});
+
+test('Bauplan: eine Ebene, die wieder den Grundstil trägt, heißt „vom Skin“', () => {
+  const titel = (ebenen) => abschnitte(katalog, belegung(katalog, 'memphis', ebenen)).find((a) => a.titel.startsWith('Farbe')).titel;
+  assert.match(titel({ farbe: 'aqua' }), /aus Aqua/);
+  assert.match(titel({ farbe: 'memphis' }), /vom Skin/); assert.match(titel({}), /vom Skin/);
+});
+
+// Unter Windows sperrt ein fremder Prozess die Ticketdatei kurz; am Mac nachgestellt mit einer Datei ohne Leserecht
+test('Schreibsperre: ein Ticket, das sich gerade nicht lesen lässt, hält kurz auf statt abzubrechen', { skip: (process.platform === 'win32' || process.getuid?.() === 0) && 'braucht Dateirechte' }, t => {
+  const { e } = probe(t), ordner = join(e.daten, '.schreibsperre'), fremd = join(ordner, `${process.pid}-fremd`);
+  mkdirSync(ordner, { recursive: true }); writeFileSync(fremd, '1', { mode: 0o000 });
+  spawn('/bin/sh', ['-c', 'sleep 0.3; rm -f "$0"', fremd], { stdio: 'ignore' });
+  const ab = Date.now();
+  assert.equal(gesperrt(e.daten, () => 'geschrieben'), 'geschrieben');
+  assert.ok(Date.now() - ab >= 250, 'gewartet, bis das fremde Ticket weg war');
 });

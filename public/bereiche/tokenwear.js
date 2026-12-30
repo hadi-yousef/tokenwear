@@ -218,9 +218,7 @@ async function bauen(ctx0) {
   }
   const mischEbenen = (b) => BP.mischEbenen(K, b);
   const bildFuer = (b) => BP.bildFuer(K, b, vorhanden());
-  function setzeTokens(el, tokens) {
-    for (const [k, v] of Object.entries(tokens)) el.style.setProperty(k, v);
-  }
+  const setzeTokens = BP.anhaengen;
   const mischTokens = (b) => BP.mischTokens(K, b);
   const palette = '<span class="palette">' + [1,2,3,4,5].map(i => '<i style="background:var(--w-p' + i + ')"></i>').join('') + '</span>';
   const spur = '<span class="spur"><i></i></span>';
@@ -254,24 +252,29 @@ async function bauen(ctx0) {
 
   async function sichern() {
     const g = aktiveGarnitur();
-    if (!g) { await garniturNeu(); return; }
+    if (!g) return garniturNeu();
     try {
       await post(`${BASIS}/garnitur`, { id: g.id, name: g.name, belegung: BP.pruefen(K, zustand.belegung) });
       merke(g.id); await neuLaden(); melden(`Garnitur „${kurzName(g)}“ gesichert`);
-    } catch (e) { melden(e.message); }
+      return true;
+    } catch (e) { melden(e.message); return false; }
   }
   function garniturLaden(id) {
     const weiter = () => {
-      const g = garn.find((x) => x.id === id); merke(id); zustand.garnitur = id; zustand.belegung = kopie(g.belegung); zustand.probe = null;
+      const g = garn.find((x) => x.id === id);
+      if (!g) { blattZu(); return; }
+      merke(id); zustand.garnitur = id; zustand.belegung = kopie(g.belegung); zustand.probe = null;
       post(`${BASIS}/aktiv`, { id }).catch((e) => melden(e.message));
       blattZu(); alles(); melden(`Garnitur „${kurzName(g)}“ geladen`);
     };
     if (id === zustand.garnitur) { blattZu(); return; }
     if (!geaendert()) { weiter(); return; }
-    blattZeigen(`<h4>Änderungen an „${esc(kurzName(aktiveGarnitur()))}“ sichern?</h4><p>Die Belegung wurde geändert und ist noch nicht gesichert.</p><div class="reihe"><button class="knopf" id="b-verwerfen">Verwerfen</button><button class="knopf" id="b-abbrechen">Abbrechen</button><button class="knopf haupt" id="b-sichern">Sichern</button></div>`);
+    const g = aktiveGarnitur();
+    const frage = g ? `Änderungen an „${esc(kurzName(g))}“ sichern?` : 'Ungesicherte Änderungen sichern?';
+    blattZeigen(`<h4>${frage}</h4><p>Die Belegung wurde geändert und ist noch nicht gesichert.</p><div class="reihe"><button class="knopf" id="b-verwerfen">Verwerfen</button><button class="knopf" id="b-abbrechen">Abbrechen</button><button class="knopf haupt" id="b-sichern">Sichern</button></div>`);
     $('#b-verwerfen').onclick = weiter;
     $('#b-abbrechen').onclick = blattZu;
-    $('#b-sichern').onclick = async () => { await sichern(); weiter(); };
+    $('#b-sichern').onclick = async () => { if (await sichern()) weiter(); };
   }
   async function garniturNeu() {
     const s = skin(zustand.belegung.skin);
@@ -282,7 +285,8 @@ async function bauen(ctx0) {
       const g = r.garnitur; merke(g.id); zustand.garnitur = g.id; zustand.probe = null;
       await post(`${BASIS}/aktiv`, { id: g.id }).catch(() => {});
       await neuLaden(); melden(`Neue Garnitur „${kurzName(g)}“ angelegt`);
-    } catch (e) { melden(e.message); }
+      return true;
+    } catch (e) { melden(e.message); return false; }
   }
   function alleGarnituren() {
     blattZeigen(`<h4>Alle Garnituren</h4><p>${garn.length} gesichert. Antippen lädt die Garnitur.</p><div class="liste" id="b-liste"></div><div class="reihe"><button class="knopf" id="b-zu">Schließen</button></div>`);
@@ -325,7 +329,7 @@ async function bauen(ctx0) {
     for (const f of D.faecher) {
       const gross = f.id === 'skin';
       const id = gross ? b.skin : b.ebenen[f.id] || b.skin;
-      const von = !gross && b.ebenen[f.id];
+      const von = !gross && b.ebenen[f.id] && b.ebenen[f.id] !== b.skin ? b.ebenen[f.id] : null;
       const el = document.createElement('button');
       el.className = 'fach ' + (gross ? 'gross' : 'klein');
       el.dataset.fach = f.id;
@@ -422,7 +426,8 @@ async function bauen(ctx0) {
   // Dauer je Bild: gemessen an den fertigen Aufträgen dieses Rechners
   function dauerText() {
     const r = jetzt().renderer ?? {};
-    const fertig = (jetzt().renders ?? []).filter((x) => x.zustand === 'fertig' && x.sekunden != null && (!r.art || x.renderer === r.art));
+    const kennung = r.art === 'ersatz' ? 'ersatz' : r.name;
+    const fertig = (jetzt().renders ?? []).filter((x) => x.zustand === 'fertig' && x.sekunden != null && (!r.art || x.renderer === kennung));
     if (!fertig.length) return ['noch nicht gemessen', '–'];
     const s = fertig.map((x) => x.sekunden), lo = Math.round(Math.min(...s)), hi = Math.round(Math.max(...s));
     return [lo === hi ? `gemessen ${lo} s` : `gemessen ${lo} bis ${hi} s`, `${fertig.length} ${fertig.length === 1 ? 'Bild' : 'Bildern'}`];
@@ -811,7 +816,7 @@ async function bauen(ctx0) {
   const stilIds = (b) => BP.stilIds(K, b);
   const mixZeile = (b) => BP.mixZeile(K, b);
   const abschnitte = (b) => BP.abschnitte(K, b);
-  const mdTitel = () => aktiveGarnitur()?.name ?? mixZeile(zustand.belegung);
+  const mdTitel = (b = aktuell()) => { const g = aktiveGarnitur(); return g && !geaendert() && !zustand.probe ? g.name : mixZeile(b); };
   const tokensCSS = (b) => BP.tokensCss(K, b);
   const beispielHTML = '<div class="karte">\n  <h3>Materialprobe</h3>\n  <details>\n    <summary class="knopf">Details</summary>\n    <p>Fläche, Kante und Schatten der Garnitur.</p>\n  </details>\n</div>';
   const beispielCSS = `.karte {
@@ -917,10 +922,12 @@ async function bauen(ctx0) {
         [['tokens.css',tokensCSS(b)],['Beispiel-HTML',beispielHTML],['Beispiel-CSS',beispielCSS]].map(([t,v], i) => '<details class="quellcode"' + (i === 0 ? ' open' : '') + '><summary>' + esc(t) + '</summary><pre><code>' + esc(v) + '</code></pre></details>').join('') + kopf('Live-Vorschau', b.skin) + '<div id="codeprobe"></div>';
       const vorschau = $('#codeprobe');
       setzeTokens(vorschau, mischTokens(b));
-      vorschau.attachShadow({mode:'open'}).innerHTML = '<style>h3{margin:0 0 10px}' + beispielCSS + '</style>' + beispielHTML;
+      const oberfl = quelle(b, ebenen.find((e) => e.id === 'oberflaeche'));
+      const leder = oberfl === 'skeuomorphism' ? '.karte{color:#fbf3e0;text-shadow:0 -1px 0 rgba(0,0,0,.55)}' : '';
+      vorschau.attachShadow({mode:'open'}).innerHTML = '<style>h3{margin:0 0 10px}' + beispielCSS + leder + '</style>' + beispielHTML;
       return;
     }
-    doc.innerHTML = kopf(mdTitel(), b.skin, 'h2') + '<p class="mixzeile">Mix: ' + esc(mixZeile(b)) + '</p>' +
+    doc.innerHTML = kopf(mdTitel(b), b.skin, 'h2') + '<p class="mixzeile">Mix: ' + esc(mixZeile(b)) + '</p>' +
       abschnitte(b).map(a => '<section>' + kopf(a.titel, a.id) + '<p>' + esc(a.text) + '</p>' +
         (a.tabelle ? '<table><thead><tr><th>Name</th><th>Wert</th></tr></thead><tbody>' + a.tabelle.map(([k,v]) => '<tr><td>' + esc(k) + '</td><td>' + esc(v) + '</td></tr>').join('') + '</tbody></table>' : '') +
         (a.ersetzt ? '<p>' + esc(a.ersetzt) + '</p>' : '') + '</section>').join('') +

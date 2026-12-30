@@ -2,6 +2,7 @@
 // in Originalgröße 576 × 814 px und wird auf die Spalte verkleinert. Ein Klick öffnet die Figur mit diesem Skin. Läuft in einem eigenen Shadow DOM
 // (public/tokenwear/kern.js).
 import { K, laden, jetzt, appName, bild, rahmen, AMPEL, devMarke, ZAHNRAD, einstellungen, esc } from '../tokenwear/kern.js';
+import { anhaengen, mischTokens } from '../tokenwear/bauplan.js';
 
 const CSS = ['buehne.css', 'welten.css', 'stilwelten.css', 'app.css'];
 const MARKUP = `
@@ -55,7 +56,7 @@ async function bauen(ctx0) {
   let ctx = ctx0;
   const extra = new CSSStyleSheet(); extra.replaceSync(EXTRA);
   const { h, root } = await rahmen(CSS, MARKUP, [extra]);   // extra gehört zum Entwurf; ein gewähltes Aussehen liegt darüber
-  const D = K.TOKENWEAR, { ebenen, stile } = K.STILE;
+  const D = K.TOKENWEAR, { stile } = K.STILE;
   const $ = (s) => root.querySelector(s);
   $('.kopf h1').textContent = appName();
   $('#tokenwear-oeffnen').textContent = appName() + ' öffnen';
@@ -94,7 +95,7 @@ async function bauen(ctx0) {
       <a class="oeffnen" href="?bereich=tokenwear&amp;skin=${encodeURIComponent(s.id)}"><span class="sr"></span></a>
       <span class="hinweis" aria-hidden="true">In ${esc(appName())} öffnen${pfeil}</span>`;
     const buehne = li.querySelector('.buehne');
-    for (const e of ebenen) for (const k of e.vars) buehne.style.setProperty(k, tokens[k]);
+    anhaengen(buehne, mischTokens(K, { skin: s.id }));
     buehne.dataset.oberflaecheQuelle = s.id;
     const deko = li.querySelector('.deko');
     deko.dataset.stil = s.id;

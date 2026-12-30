@@ -97,6 +97,6 @@ export function seite(k, b, nr, titel = '') {
 
 // Tokens und Oberfläche an das Blatt hängen (wie die Bühne: Glas braucht Farbe dahinter, Leder hellen Text)
 export function blattVorbereiten(el, k, b) {
-  for (const [n, w] of Object.entries(BP.mischTokens(k, b))) el.style.setProperty(n, w);
+  BP.anhaengen(el, BP.mischTokens(k, b));
   el.dataset.oberflaecheQuelle = BP.quelle(b, k.STILE.ebenen.find((e) => e.id === 'oberflaeche'));
 }

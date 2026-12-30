@@ -2,6 +2,16 @@
 
 All notable changes to Tokenwear. Versions follow `engine.json` → `version`.
 
+## 0.11.1 – Fixes
+
+- Multi-window and connection safety: if another window deletes the open outfit or the local server is briefly unreachable, the view no longer crashes and unsaved edits stay intact; opening an outfit from Style Worlds refreshes the saved list first.
+- Blueprint and `DESIGN.md`: use the saved outfit's name only while unmodified, and name the current mix once layers change; an accessory layer set back to the base skin is labelled as coming from the skin.
+- Styles with four-corner radii (Art Nouveau, Psychedelic Poster, Wabi-Sabi) keep rounded corners on switches, album covers and lists.
+- Skeuomorphism: light text on the dark leather card in the live code preview.
+- Windows: saving retries brief file locks instead of failing immediately. Render queue: show measured duration for command renderers too.
+- Updates: stream downloads directly to disk instead of holding the full archive in memory, with clear messages on a full disk, a dropped connection or an oversized package.
+- Updates: check up front whether a backup of the current version already exists in `vorige`, instead of failing silently in the background.
+
 ## 0.11.0 – Fifty more styles
 
 - 50 more styles across all eight design layers, with verified sources, stage decorations and figure images in three poses (Suprematism, Analytical Cubism, Fauvism, Woodcut Expressionism, Vorticism, Minimalist Art, Color Field, Plakatstil, Rococo Salon, Chiaroscuro Baroque, Cyanotype, Paper Marbling, Copperplate Engraving, Chromolithography, Pochoir Stencil, Sumi-e Ink Wash, Celestial Atlas, Geological Strata, Gilt Bookbinding, Chrome Airbrush, Vacuum Fluorescent, Nixie Tube, Vector CRT, Punched Card, Segment LCD, ANSI BBS, Split-Flap Board, Microfiche Reader, Radar PPI Scope, Thermal Receipt, Azulejo Tilework, Kintsugi Lacquer, Wood Marquetry, Enamel Sign, Cork Pinboard, Cross-Stitch, Metabolist Capsule, Streamline Moderne, High-Tech Structural, Deconstructivism, Fresnel Lens, Venetian Millefiori, Vaseline Glass, Silica Aerogel, Cobalt Glass, Bioluminescence, Anaglyph Stereo, False-Color Infrared, Polar Aurora, Volcanic Obsidian). Tokenwear now has 128 styles plus the blank figure.
